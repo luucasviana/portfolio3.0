@@ -1,30 +1,17 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import type { Company, Profile, Project, SocialLink } from "./_portfolio/types";
 import { Dock } from "./_portfolio/Dock";
-import { HeroScene } from "./_portfolio/HeroScene";
 import { Hero } from "./_portfolio/Hero";
-import { About } from "./_portfolio/sections/About";
-import { Skills } from "./_portfolio/sections/Skills";
+import { Testimonials } from "./_portfolio/sections/Testimonials";
+import { Process, Services } from "./_portfolio/sections/Services";
 import { Projects } from "./_portfolio/sections/Projects";
 import { Contact } from "./_portfolio/sections/Contact";
+import { TESTIMONIALS } from "./_portfolio/content";
 import { BootIntro } from "./_portfolio/BootIntro";
 import "./_portfolio/terminal.css";
 
-interface PortfolioClientProps {
-  initialProfile: Profile;
-  initialProjects: Project[];
-  initialExperience: Company[];
-  initialSocials: SocialLink[];
-}
-
-export default function PortfolioClient({
-  initialProfile,
-  initialProjects,
-  initialExperience,
-  initialSocials
-}: PortfolioClientProps) {
+export default function PortfolioClient() {
   const bgGlowRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -57,39 +44,40 @@ export default function PortfolioClient({
     const sections = document.querySelectorAll(".content-section");
     const navItems = document.querySelectorAll(".nav-item");
 
-    const observerOptions = {
-      root: null,
-      rootMargin: "-30% 0px -40% 0px",
-      threshold: 0.1
-    };
-
-    const sectionObserver = new IntersectionObserver((entries) => {
+    // Reveal as soon as a section's top reaches the lower 85% of the viewport. Threshold 0 on purpose:
+    // a ratio threshold never fires for sections much taller than the viewport (Projetos on a 375×667 phone).
+    const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          // Add class for fade-in / slide-up animation
           entry.target.classList.add("in-view");
-
-          // Update active status on left sidebar
-          const currentSectionId = entry.target.id;
-          navItems.forEach(item => {
-            if (item.getAttribute("data-section") === currentSectionId) {
-              item.classList.add("active");
-            } else {
-              item.classList.remove("active");
-            }
-          });
+          revealObserver.unobserve(entry.target);
         }
       });
-    }, observerOptions);
+    }, { rootMargin: "0px 0px -15% 0px", threshold: 0 });
 
-    sections.forEach(section => {
-      sectionObserver.observe(section);
-    });
+    // Active dock item: the last section whose top passed 40% of the viewport (short sections broke a fixed band);
+    // sections without a dock item light up the one they belong to (data-nav)
+    let frame = 0;
+    const syncNav = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        let current: HTMLElement | undefined;
+        sections.forEach((s) => {
+          if (s.getBoundingClientRect().top <= window.innerHeight * 0.4) current = s as HTMLElement;
+        });
+        const id = current ? current.dataset.nav ?? current.id : "home";
+        navItems.forEach((item) => item.classList.toggle("active", item.getAttribute("data-section") === id));
+      });
+    };
+    window.addEventListener("scroll", syncNav, { passive: true });
+    syncNav();
+
+    sections.forEach(section => revealObserver.observe(section));
 
     return () => {
-      sections.forEach(section => {
-        sectionObserver.unobserve(section);
-      });
+      revealObserver.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", syncNav);
     };
   }, []);
 
@@ -105,10 +93,6 @@ export default function PortfolioClient({
     }
   };
 
-  // Find GitHub link specifically for left navigation dock footer
-  const githubLink = initialSocials.find(s => s.platform.toLowerCase() === "github");
-  const showGithubInSidebar = githubLink && githubLink.is_visible;
-
   return (
     <div className="term">
       <BootIntro />
@@ -116,32 +100,35 @@ export default function PortfolioClient({
       <div className="bg-glow" ref={bgGlowRef} id="bgGlow"></div>
 
       <div className="app-container">
-        <HeroScene />
-        <Dock github={showGithubInSidebar ? githubLink : undefined} onNavigate={handleNavClick} />
+        <Dock onNavigate={handleNavClick} />
 
         {/* Right Content Area */}
         <main className="content-area">
           
-          {/* HOME SECTION */}
           <section id="home" className="content-section">
-            <Hero profile={initialProfile} onNavigate={handleNavClick} />
-          </section>
-
-          {/* SOBRE SECTION */}
-          <section id="sobre" className="content-section">
-            <About profile={initialProfile} experience={initialExperience} />
-          </section>
-
-          <section id="habilidades" className="content-section">
-            <Skills />
+            <Hero onNavigate={handleNavClick} />
           </section>
 
           <section id="projetos" className="content-section">
-            <Projects projects={initialProjects} />
+            <Projects />
           </section>
 
+          <section id="servicos" className="content-section">
+            <Services />
+          </section>
+
+          <section id="processo" className="content-section" data-nav="servicos">
+            <Process />
+          </section>
+
+          {TESTIMONIALS.length > 0 && (
+            <section id="depoimentos" className="content-section" data-nav="servicos">
+              <Testimonials />
+            </section>
+          )}
+
           <section id="contatos" className="content-section">
-            <Contact socials={initialSocials} />
+            <Contact />
           </section>
         </main>
       </div>

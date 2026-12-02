@@ -1,23 +1,22 @@
 "use client";
 
-import type { NavHandler, SocialLink } from "./types";
+import { Briefcase, House, Mail, PencilRuler, WandSparkles } from "lucide-react";
+import type { NavHandler } from "./types";
 import { useReducedMotion } from "./useReducedMotion";
 
 const NAV_ITEMS = [
-  { id: "home", icon: "fa-solid fa-house", label: "Início", cmd: "cd ~" },
-  { id: "sobre", icon: "fa-solid fa-user", label: "Sobre", cmd: "cd sobre" },
-  { id: "habilidades", icon: "fa-solid fa-code", label: "Habilidades", cmd: "cd skills" },
-  { id: "projetos", icon: "fa-solid fa-briefcase", label: "Projetos", cmd: "cd projetos" },
-  { id: "contatos", icon: "fa-solid fa-envelope", label: "Contato", cmd: "cd contato" },
+  { id: "home", icon: House, label: "Início", cmd: "cd ~" },
+  { id: "projetos", icon: Briefcase, label: "Projetos", cmd: "cd projetos" },
+  { id: "servicos", icon: PencilRuler, label: "Serviços", cmd: "cd servicos" },
+  { id: "contatos", icon: Mail, label: "Contato", cmd: "cd contato" },
 ];
 
 interface DockProps {
-  github?: SocialLink;
   onNavigate: NavHandler;
 }
 
 /** Left navigation dock (bottom bar on phones) with the reduce-motion toggle. */
-export function Dock({ github, onNavigate }: DockProps) {
+export function Dock({ onNavigate }: DockProps) {
   const { reduced, toggle } = useReducedMotion();
 
   return (
@@ -36,7 +35,7 @@ export function Dock({ github, onNavigate }: DockProps) {
             data-section={item.id}
             aria-label={item.label}
           >
-            <i className={item.icon} aria-hidden="true"></i>
+            <item.icon size={18} strokeWidth={1.75} aria-hidden="true" />
             <span className="t-dock__tip">{item.cmd}</span>
           </a>
         ))}
@@ -51,13 +50,8 @@ export function Dock({ github, onNavigate }: DockProps) {
           aria-label="Reduzir animações"
           title={reduced ? "Animações reduzidas" : "Reduzir animações"}
         >
-          <i className="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+          <WandSparkles size={17} strokeWidth={1.75} aria-hidden="true" />
         </button>
-        {github && (
-          <a href={github.url} target="_blank" rel="noopener noreferrer" className="t-dock__social" aria-label="GitHub">
-            <i className="fa-brands fa-github" aria-hidden="true"></i>
-          </a>
-        )}
       </div>
     </aside>
   );

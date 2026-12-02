@@ -1,0 +1,622 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T18:00:00.000Z",
+  "title": "Design System: Lucas Viana — Portfólio",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Noite",
+        "canonical": "oklch(16.2% 0.012 254.2)",
+        "tonalRamp": [
+          "#090b0e",
+          "#1e2227",
+          "#363b41",
+          "#51565c",
+          "#6d7279",
+          "#8a9097",
+          "#babec3",
+          "#edeef0"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Superfície",
+        "canonical": "oklch(19.3% 0.017 252.6)",
+        "tonalRamp": [
+          "#080b0f",
+          "#1d2228",
+          "#343b43",
+          "#4f565f",
+          "#6b727c",
+          "#88909a",
+          "#b8bec5",
+          "#edeff1"
+        ]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Superfície Elevada",
+        "canonical": "oklch(22.3% 0.021 251.7)",
+        "tonalRamp": [
+          "#080c10",
+          "#1c222a",
+          "#333b46",
+          "#4d5661",
+          "#69737e",
+          "#86909c",
+          "#b7bfc7",
+          "#eceff1"
+        ]
+      },
+      "phosphor": {
+        "role": "primary",
+        "displayName": "Fósforo",
+        "canonical": "oklch(68.0% 0.116 200.7)",
+        "tonalRamp": [
+          "#001216",
+          "#002d34",
+          "#004a53",
+          "#00676f",
+          "#00858d",
+          "#00a4ac",
+          "#7bced3",
+          "#ddf4f5"
+        ]
+      },
+      "glow": {
+        "role": "primary",
+        "displayName": "Brilho de Fósforo",
+        "canonical": "oklch(83.5% 0.142 194.8)",
+        "tonalRamp": [
+          "#001315",
+          "#002f33",
+          "#004e51",
+          "#006b6d",
+          "#00898b",
+          "#00a9aa",
+          "#65d2d1",
+          "#d9f5f4"
+        ]
+      },
+      "cta": {
+        "role": "secondary",
+        "displayName": "Âmbar de Monitor",
+        "canonical": "oklch(82.1% 0.149 72.1)",
+        "tonalRamp": [
+          "#1e0100",
+          "#420d00",
+          "#662400",
+          "#854100",
+          "#a55f00",
+          "#c57d00",
+          "#e8b370",
+          "#fcecd8"
+        ]
+      },
+      "purple": {
+        "role": "tertiary",
+        "displayName": "Violeta de Caminho",
+        "canonical": "oklch(70.9% 0.159 293.5)",
+        "tonalRamp": [
+          "#10002c",
+          "#280458",
+          "#431c83",
+          "#5c3ca3",
+          "#785ac4",
+          "#9579e6",
+          "#c1b0ff",
+          "#efebff"
+        ]
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "Verde de Processo",
+        "canonical": "oklch(79.3% 0.180 154.0)",
+        "tonalRamp": [
+          "#001500",
+          "#003200",
+          "#005100",
+          "#006f1c",
+          "#008d3b",
+          "#00ad59",
+          "#77d698",
+          "#dcf6e3"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Texto",
+        "canonical": "oklch(94.3% 0.011 243.7)",
+        "tonalRamp": [
+          "#090b0e",
+          "#1e2226",
+          "#363b40",
+          "#50565b",
+          "#6c7278",
+          "#8a9096",
+          "#babec2",
+          "#edeff0"
+        ]
+      },
+      "text-2": {
+        "role": "neutral",
+        "displayName": "Texto Secundário",
+        "canonical": "oklch(74.9% 0.030 246.6)",
+        "tonalRamp": [
+          "#060c12",
+          "#18232d",
+          "#2e3c49",
+          "#485765",
+          "#647482",
+          "#8191a1",
+          "#b3bfcb",
+          "#ebeff2"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Apagado",
+        "canonical": "oklch(64.0% 0.027 248.2)",
+        "tonalRamp": [
+          "#070c11",
+          "#19232c",
+          "#303c48",
+          "#4a5764",
+          "#667381",
+          "#83919f",
+          "#b5bfca",
+          "#eceff2"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Fio de Fósforo",
+        "canonical": "rgba(0, 229, 229, 0.14)",
+        "tonalRamp": [
+          "rgba(0, 229, 229, 0.06)",
+          "rgba(0, 229, 229, 0.10)",
+          "rgba(0, 229, 229, 0.14)",
+          "rgba(0, 229, 229, 0.25)",
+          "rgba(0, 229, 229, 0.35)",
+          "rgba(0, 229, 229, 0.50)",
+          "rgba(0, 229, 229, 0.75)",
+          "#00e5e5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display (VT323)",
+        "purpose": "Só o nome na capa; o tamanho também é limitado pela coluna: 100cqi / (caracteres × 0,4 + 0,4)."
+      },
+      "headline": {
+        "displayName": "Headline (VT323)",
+        "purpose": "Título humano de cada seção, abaixo do prompt; largura até --t-read, text-wrap: balance."
+      },
+      "title": {
+        "displayName": "Title (VT323)",
+        "purpose": "Nome de cada projeto, clamp(30px, 2.5vw, 36px); 36 px até 768 px."
+      },
+      "title-featured": {
+        "displayName": "Title destaque (VT323)",
+        "purpose": "Nome do projeto em destaque, clamp(34px, 2.8vw, 40px); 36 px até 768 px."
+      },
+      "subhead": {
+        "displayName": "Subhead (Geist 600)",
+        "purpose": "Título de cada serviço, 22 px (20 px até 768 px)."
+      },
+      "step-title": {
+        "displayName": "Título de etapa (Geist 600)",
+        "purpose": "Título de cada etapa do processo, 19 px."
+      },
+      "lead": {
+        "displayName": "Lead (JetBrains Mono)",
+        "purpose": "Subtítulo da capa."
+      },
+      "lede": {
+        "displayName": "Lede (Geist)",
+        "purpose": "Linha de abertura (.t-lede) abaixo do título de seção, 18 px (17 px até 768 px), largura --t-read."
+      },
+      "body-lg": {
+        "displayName": "Body large (Geist)",
+        "purpose": "Resumo dos projetos, descrição dos serviços, texto do contato; 17 px."
+      },
+      "body": {
+        "displayName": "Body (Geist)",
+        "purpose": "Descrição da capa (até 520 px), texto das etapas e convite; 16 px."
+      },
+      "prompt": {
+        "displayName": "Prompt (JetBrains Mono)",
+        "purpose": "Linha @luucasviana:~$ comando, sem quebra."
+      },
+      "label": {
+        "displayName": "Label (JetBrains Mono)",
+        "purpose": "Botões (caixa alta), links de ação e números das etapas."
+      },
+      "data": {
+        "displayName": "Data (JetBrains Mono)",
+        "purpose": "Ficha chave valor, visto em, ferramentas, endereço de e-mail, corpo do rascunho; 13 px."
+      },
+      "mono-sm": {
+        "displayName": "Mono pequeno",
+        "purpose": "Barra de status, barra de título das janelas, dica ampliar, rodapé."
+      }
+    },
+    "shadows": [
+      {
+        "name": "aura-nome",
+        "value": "text-shadow: 0 0 24px rgba(0, 229, 229, 0.25)",
+        "purpose": "Só o nome da capa."
+      },
+      {
+        "name": "aura-titulo",
+        "value": "text-shadow: 0 0 18px rgba(0, 229, 229, 0.15)",
+        "purpose": "Títulos de seção e nomes de projeto."
+      },
+      {
+        "name": "aura-link",
+        "value": "text-shadow: 0 0 12px rgba(0, 229, 229, 0.45)",
+        "purpose": "Link primário em hover."
+      },
+      {
+        "name": "brilho-hover",
+        "value": "0 0 20px -6px #00e5e5",
+        "purpose": "Botão fantasma em hover."
+      },
+      {
+        "name": "aura-ambar",
+        "value": "0 0 0 1px #ffb347, 0 0 24px -4px rgba(255, 179, 71, 0.6)",
+        "purpose": "Hover do botão âmbar (ação principal: capa e contato)."
+      },
+      {
+        "name": "brilho-janela",
+        "value": "0 0 0 1px #00adb5, 0 0 24px -8px #00adb5",
+        "purpose": "Janela de projeto quando o botão ampliar está em hover ou foco."
+      },
+      {
+        "name": "brilho-visualizador",
+        "value": "0 0 48px -12px rgba(0, 229, 229, 0.3)",
+        "purpose": "O <dialog> do visualizador de telas aberto, sobre fundo rgba(5, 8, 11, 0.95)."
+      },
+      {
+        "name": "brilho-etapa",
+        "value": "0 0 18px -8px #00e5e5",
+        "purpose": "Número de cada etapa do processo."
+      },
+      {
+        "name": "ponto-vivo",
+        "value": "0 0 8px rgba(61, 220, 132, 0.6)",
+        "purpose": "Ponto de status de um projeto no ar."
+      },
+      {
+        "name": "fio-aceso",
+        "value": "0 0 8px #00e5e5",
+        "purpose": "Barra de 2 px do item ativo do dock."
+      },
+      {
+        "name": "cursor-bloco",
+        "value": "0 0 12px rgba(0, 229, 229, 0.5)",
+        "purpose": "Cursor desenhado depois do nome."
+      },
+      {
+        "name": "scanlines",
+        "value": "repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.35) 100%)",
+        "purpose": "Camada fixa de CRT sobre toda a página, sem interceptar o ponteiro."
+      },
+      {
+        "name": "faixa-dock-celular",
+        "value": "linear-gradient(rgba(10, 14, 19, 0), #0a0e13 55%); height 112px; position fixed",
+        "purpose": "Até 768 px, esconde a página que rola atrás do dock inferior (.content-area::after)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "modo",
+        "value": "html[data-motion=\"full\" | \"reduced\"]",
+        "purpose": "Definido antes da primeira pintura (prefers-reduced-motion ou botão do dock, guardado em localStorage lv-reduce-motion). Com reduced, animation e transition ficam none em todo o tema."
+      },
+      {
+        "name": "transicao-ui",
+        "value": "0.2s ease",
+        "purpose": "Cor, fundo, borda e brilho de botões, links, dock, janelas e dica ampliar."
+      },
+      {
+        "name": "dica-dock",
+        "value": "0.15s ease, desliza 4px",
+        "purpose": "Entrada da dica do dock."
+      },
+      {
+        "name": "revelacao-secao",
+        "value": "opacity + translateY(16px), 0.4s ease-out",
+        "purpose": "Só esconde conteúdo com data-motion=\"full\"; dispara quando o topo da seção entra nos 85% de baixo da tela; a capa nunca espera."
+      },
+      {
+        "name": "visualizador",
+        "value": "fade 0.2s ease-out",
+        "purpose": "Abertura do <dialog> de telas de projeto."
+      },
+      {
+        "name": "piscar",
+        "value": "1s steps(1) infinite",
+        "purpose": "Cursores e o sublinhado da marca."
+      },
+      {
+        "name": "digitar",
+        "value": "40ms por caractere, steps(n)",
+        "purpose": "Comandos do prompt e nome da capa; pausa enquanto data-boot=\"1\"; no celular o nome entra com fade de 0.4s."
+      },
+      {
+        "name": "escurecer-quarto",
+        "value": "0 a 0.82, smoothstep entre 25% e 85% da altura da tela de rolagem",
+        "purpose": "O quarto escurece depois da capa (só fora do modo faixa); os monitores seguem acesos."
+      },
+      {
+        "name": "letreiro",
+        "value": "17s steps(1, end) infinite",
+        "purpose": "Falha rara do letreiro </>."
+      },
+      {
+        "name": "bug",
+        "value": "11s ease-in-out infinite; brilho 2.4s alternate",
+        "purpose": "Arrancadas do bug para longe da Mia e volta."
+      },
+      {
+        "name": "editor",
+        "value": "45 a 115ms por caractere, 320ms em fim de linha, caret 530ms",
+        "purpose": "Monitor direito; com reduced mostra o código inteiro, parado."
+      },
+      {
+        "name": "boot",
+        "value": "2500ms total, linhas a cada 450ms, CRT 0.3s ease-out aos 2.1s",
+        "purpose": "Primeira visita da sessão em /, só com movimento completo; pula com tecla, clique ou toque."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "480px"
+      },
+      {
+        "name": "sm (botões da capa em largura total)",
+        "value": "600px"
+      },
+      {
+        "name": "md (dock vira barra inferior; seções com 88 px; botões do contato em largura total)",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "cena em faixa; --t-read = min(100%, 640px)",
+        "value": "(max-width: 768px), (max-width: 1024px) and (orientation: portrait)"
+      },
+      {
+        "name": "col-min 420px; barra de status em uma linha",
+        "value": "1100px"
+      },
+      {
+        "name": "projetos e contato lado a lado; rascunho visível",
+        "value": "1200px"
+      }
+    ],
+    "scene": {
+      "image": "public/hero/scene.webp",
+      "size": "1536x1024",
+      "boxes": {
+        "mirror": [
+          865,
+          300,
+          1090,
+          425
+        ],
+        "code": [
+          1140,
+          300,
+          1364,
+          426
+        ],
+        "neon": [
+          856,
+          140,
+          1100,
+          300
+        ],
+        "bug": [
+          570,
+          912,
+          605,
+          933
+        ],
+        "band": [
+          500,
+          120,
+          1536,
+          1024
+        ]
+      },
+      "darkWallX": 700,
+      "frameWidth": "min(max(100cqw, 150cqh), (100cqw - 200px - var(--t-col-min)) * 1.83732, 171.812cqh)",
+      "heroColumn": "min(480px, max(var(--t-col-min), min(45.5729vw - 200px, 100vw - 200px - 81.6406vh)))",
+      "edgeBlend": "48px",
+      "bandHeight": "min(natural, 34svh) a min(natural, 60svh)",
+      "dimMax": 0.82,
+      "readColumn": "clamp(var(--t-col-min), 100vw - 0.43685 * var(--t-fw) - 32px - var(--t-content-x), 640px)",
+      "monitorGap": "32px",
+      "shotGap": "20px"
+    }
+  },
+  "components": [
+    {
+      "name": "Botão âmbar",
+      "kind": "button",
+      "refersTo": "button-cta",
+      "description": "Ação principal, um por tela (capa e contato): fundo âmbar, texto quase preto, aura âmbar no hover.",
+      "html": "<a class=\"ds-btn-cta\" href=\"#\">Falar sobre um projeto <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 20px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; color: #1a1206; background: #ffb347; border: 1px solid transparent; border-radius: 4px; transition: box-shadow 0.2s ease; } .ds-btn-cta:hover { box-shadow: 0 0 0 1px #ffb347, 0 0 24px -4px rgba(255, 179, 71, 0.6); } .ds-btn-cta:focus-visible { outline: 1px solid #00e5e5; outline-offset: 2px; }"
+    },
+    {
+      "name": "Botão fantasma",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Ação secundária, ao lado do âmbar: contorno de fósforo, rótulo mono em caixa alta, acende no hover.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Ver projetos</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 20px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; color: #e6edf3; background: rgba(10, 14, 19, 0.6); border: 1px solid #00adb5; border-radius: 4px; transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease; } .ds-btn-ghost:hover { color: #00e5e5; background: rgba(0, 173, 181, 0.12); box-shadow: 0 0 20px -6px #00e5e5; } .ds-btn-ghost:focus-visible { outline: 1px solid #00e5e5; outline-offset: 2px; }"
+    },
+    {
+      "name": "Link de ação primário",
+      "kind": "button",
+      "refersTo": "link-primary",
+      "description": "Ação textual: fósforo, acende para o brilho com aura (site do projeto, convite depois das etapas).",
+      "html": "<a class=\"ds-link-primary\" href=\"#\">Ver projeto</a>",
+      "css": ".ds-link-primary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 600; color: #00adb5; text-decoration: none; transition: color 0.2s ease; } .ds-link-primary:hover { color: #00e5e5; text-shadow: 0 0 12px rgba(0, 229, 229, 0.45); } .ds-link-primary:focus-visible { outline: 1px solid #00e5e5; outline-offset: 2px; }"
+    },
+    {
+      "name": "Dock",
+      "kind": "nav",
+      "refersTo": "dock",
+      "description": "Navegação fixa à esquerda (barra inferior no celular), sólida em superfície: marca LV_, quatro ícones de seção e dica com o comando.",
+      "html": "<nav class=\"ds-dock\" aria-label=\"Seções\"><span class=\"ds-dock-logo\">LV<span class=\"ds-blink\">_</span></span><a class=\"ds-dock-item is-active\" href=\"#\" aria-label=\"Início\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg><span class=\"ds-dock-tip\">cd ~</span></a><a class=\"ds-dock-item\" href=\"#\" aria-label=\"Contato\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/></svg><span class=\"ds-dock-tip\">cd contato</span></a></nav>",
+      "css": ".ds-dock { display: inline-flex; flex-direction: column; align-items: center; gap: 12px; width: 72px; padding: 24px 0; background: #0f151c; border: 1px solid rgba(0, 229, 229, 0.14); border-radius: 4px; } .ds-dock-logo { font-family: VT323, monospace; font-size: 30px; line-height: 1; color: #e6edf3; margin-bottom: 12px; } .ds-blink { color: #00adb5; animation: ds-blink 1s steps(1) infinite; } @keyframes ds-blink { 50%, 100% { opacity: 0; } } .ds-dock-item { position: relative; width: 48px; height: 48px; display: grid; place-items: center; color: #808e9c; border-radius: 4px; transition: color 0.2s ease, background-color 0.2s ease; } .ds-dock-item::before { content: ''; position: absolute; left: -12px; top: 12px; bottom: 12px; width: 2px; background: #00adb5; box-shadow: 0 0 8px #00e5e5; opacity: 0; } .ds-dock-item:hover { color: #e6edf3; background: rgba(0, 173, 181, 0.08); } .ds-dock-item.is-active { color: #00adb5; background: rgba(0, 173, 181, 0.1); } .ds-dock-item.is-active::before { opacity: 1; } .ds-dock-item:focus-visible { outline: 1px solid #00e5e5; outline-offset: 2px; } .ds-dock-tip { position: absolute; left: calc(100% + 18px); top: 50%; transform: translate(-4px, -50%); padding: 6px 10px; white-space: nowrap; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #00e5e5; background: #141c25; border: 1px solid rgba(0, 229, 229, 0.14); border-radius: 4px; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease; } .ds-dock-item:hover .ds-dock-tip, .ds-dock-item:focus-visible .ds-dock-tip { opacity: 1; transform: translate(0, -50%); } @media (prefers-reduced-motion: reduce) { .ds-blink { animation: none; } }"
+    },
+    {
+      "name": "Barra de status",
+      "kind": "chip",
+      "refersTo": "status-bar",
+      "description": "Faixa estilo tmux sob a capa; o segmento @luucasviana é texto no verde de processo, sem fundo.",
+      "html": "<div class=\"ds-status\"><span class=\"ds-status-seg\">@luucasviana</span><span class=\"ds-status-seg\">[Mia] caçando bugs</span><span class=\"ds-status-seg\">[Callie] dormindo</span></div>",
+      "css": ".ds-status { display: inline-flex; flex-wrap: wrap; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #9fb0c0; background: rgba(15, 21, 28, 0.85); border: 1px solid rgba(0, 229, 229, 0.14); border-radius: 4px; } .ds-status-seg { padding: 6px 12px; border-right: 1px solid rgba(0, 229, 229, 0.14); white-space: nowrap; } .ds-status-seg:last-child { border-right: 0; } .ds-status-seg:first-child { color: #3ddc84; }"
+    },
+    {
+      "name": "Cabeçalho de seção",
+      "kind": "custom",
+      "refersTo": "prompt",
+      "description": "Prompt de comando digitado acima do título humano em VT323.",
+      "html": "<div class=\"ds-head\"><p class=\"ds-prompt\"><span class=\"ds-prompt-user\">@luucasviana</span>:<span class=\"ds-prompt-path\">~</span>$ ls projetos/<span class=\"ds-cursor\" aria-hidden=\"true\">▍</span></p><h2 class=\"ds-head-title\">Projetos</h2></div>",
+      "css": ".ds-head { margin-bottom: 40px; } .ds-prompt { margin: 0 0 12px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; color: #9fb0c0; white-space: nowrap; } .ds-prompt-user { color: #3ddc84; } .ds-prompt-path { color: #a78bfa; } .ds-cursor { margin-left: 2px; color: #00e5e5; animation: ds-blink 1s steps(1) infinite; } @keyframes ds-blink { 50%, 100% { opacity: 0; } } .ds-head-title { max-width: 640px; margin: 0; text-wrap: balance; font-family: VT323, monospace; font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1; color: #e6edf3; text-shadow: 0 0 18px rgba(0, 229, 229, 0.15); } @media (prefers-reduced-motion: reduce) { .ds-cursor { animation: none; } }"
+    },
+    {
+      "name": "Nome da capa",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "Nome em VT323 com aura ciano e cursor de bloco desenhado.",
+      "html": "<h1 class=\"ds-hero-name\">Lucas Viana</h1>",
+      "css": ".ds-hero-name { margin: 0; font-family: VT323, monospace; font-weight: 400; font-size: clamp(56px, 8vw, 112px); line-height: 0.95; color: #e6edf3; text-shadow: 0 0 24px rgba(0, 229, 229, 0.25); } .ds-hero-name::after { content: ''; display: inline-block; width: 0.28em; height: 0.7em; margin-left: 0.06em; background: #00e5e5; box-shadow: 0 0 12px rgba(0, 229, 229, 0.5); animation: ds-blink 1s steps(1) infinite; } @keyframes ds-blink { 50%, 100% { opacity: 0; } } @media (prefers-reduced-motion: reduce) { .ds-hero-name::after { animation: none; } }"
+    },
+    {
+      "name": "Janela de projeto",
+      "kind": "card",
+      "refersTo": "shot-window",
+      "description": "Janela opaca com a tela de um projeto; a imagem é um botão que abre o visualizador em <dialog>. Única caixa das seções, também usada no rascunho de e-mail.",
+      "html": "<figure class=\"ds-shot\"><figcaption class=\"ds-shot-bar\"><span class=\"ds-shot-dots\" aria-hidden=\"true\"><i></i><i></i><i></i></span>ecoaai · página inicial</figcaption><button type=\"button\" class=\"ds-shot-zoom\" aria-label=\"Ampliar a tela\"><span class=\"ds-shot-img\"></span><span class=\"ds-shot-hint\" aria-hidden=\"true\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"15 3 21 3 21 9\"/><polyline points=\"9 21 3 21 3 15\"/><line x1=\"21\" x2=\"14\" y1=\"3\" y2=\"10\"/><line x1=\"3\" x2=\"10\" y1=\"21\" y2=\"14\"/></svg>ampliar</span></button></figure>",
+      "css": ".ds-shot { margin: 0; max-width: 480px; background: #0f151c; border: 1px solid rgba(0, 229, 229, 0.14); border-radius: 4px; overflow: hidden; transition: border-color 0.2s ease, box-shadow 0.2s ease; } .ds-shot:has(.ds-shot-zoom:hover, .ds-shot-zoom:focus-visible) { border-color: #00adb5; box-shadow: 0 0 0 1px #00adb5, 0 0 24px -8px #00adb5; } .ds-shot-bar { display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 12px; background: #141c25; border-bottom: 1px solid rgba(0, 229, 229, 0.14); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #808e9c; white-space: nowrap; overflow: hidden; } .ds-shot-dots { display: flex; gap: 5px; flex: none; } .ds-shot-dots i { width: 6px; height: 6px; background: rgba(230, 237, 243, 0.18); } .ds-shot-zoom { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; } .ds-shot-zoom:focus-visible { outline: 1px solid #00e5e5; outline-offset: -3px; } .ds-shot-img { display: block; aspect-ratio: 16 / 10; background: linear-gradient(135deg, #141c25, #0a0e13); } .ds-shot-hint { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #e6edf3; background: rgba(10, 14, 19, 0.9); border: 1px solid rgba(0, 229, 229, 0.14); border-radius: 4px; opacity: 0; transition: opacity 0.2s ease; } .ds-shot-zoom:hover .ds-shot-hint, .ds-shot-zoom:focus-visible .ds-shot-hint { opacity: 1; } @media (hover: none) { .ds-shot-hint { opacity: 1; } }"
+    },
+    {
+      "name": "Ficha de dados",
+      "kind": "custom",
+      "refersTo": "meta",
+      "description": "Linhas chave valor em mono: o terminal imprimindo dados, com ponto de status quadrado.",
+      "html": "<dl class=\"ds-meta\"><div><dt>tipo</dt><dd>SaaS B2B com IA</dd></div><div><dt>stack</dt><dd>Next.js · TypeScript · PostgreSQL</dd></div><div><dt>status</dt><dd><span class=\"ds-dot ds-dot-live\" aria-hidden=\"true\"></span>no ar</dd></div></dl>",
+      "css": ".ds-meta { display: grid; gap: 6px; margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; line-height: 1.6; } .ds-meta > div { display: grid; grid-template-columns: 10ch minmax(0, 1fr); gap: 12px; } .ds-meta dt { color: #808e9c; } .ds-meta dd { margin: 0; color: #9fb0c0; } .ds-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; vertical-align: 1px; background: #808e9c; } .ds-dot-live { background: #3ddc84; box-shadow: 0 0 8px rgba(61, 220, 132, 0.6); }"
+    },
+    {
+      "name": "Serviço",
+      "kind": "custom",
+      "refersTo": "subhead",
+      "description": "Item da lista de serviços: título Geist 600, descrição e a linha visto em ligando aos projetos.",
+      "html": "<ul class=\"ds-offer\"><li class=\"ds-offer-item\"><h3 class=\"ds-offer-title\">IA aplicada</h3><p class=\"ds-offer-text\">IA que faz trabalho de verdade dentro do produto.</p><p class=\"ds-offer-proof\">visto em <a href=\"#\">Ecoaai</a></p></li></ul>",
+      "css": ".ds-offer { max-width: 640px; margin: 0; padding: 0; list-style: none; } .ds-offer-item { padding: 24px 0; border-top: 1px solid rgba(0, 229, 229, 0.14); } .ds-offer-item:first-child { padding-top: 0; border-top: 0; } .ds-offer-title { margin: 0 0 8px; font-family: Geist, system-ui, sans-serif; font-size: 22px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; color: #e6edf3; } .ds-offer-text { margin: 0 0 4px; font-family: Geist, system-ui, sans-serif; font-size: 17px; line-height: 1.6; color: #9fb0c0; } .ds-offer-proof { margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #808e9c; } .ds-offer-proof a { display: inline-flex; align-items: center; min-height: 44px; color: #00adb5; text-decoration: underline; text-decoration-color: rgba(0, 173, 181, 0.4); text-underline-offset: 4px; transition: color 0.2s ease, text-decoration-color 0.2s ease; } .ds-offer-proof a:hover { color: #00e5e5; text-decoration-color: currentColor; } .ds-offer-proof a:focus-visible { outline: 1px solid #00e5e5; outline-offset: 2px; }"
+    },
+    {
+      "name": "Etapas do processo",
+      "kind": "custom",
+      "refersTo": "step-number",
+      "description": "Lista numerada com números acesos ligados por um fio, e o convite (.t-next) depois da última etapa.",
+      "html": "<ol class=\"ds-steps\"><li class=\"ds-step\"><span class=\"ds-step-n\" aria-hidden=\"true\">01</span><div><h3 class=\"ds-step-title\">Diagnóstico</h3><p class=\"ds-step-text\">Entendo o negócio, o problema e quem vai usar.</p></div></li><li class=\"ds-step\"><span class=\"ds-step-n\" aria-hidden=\"true\">02</span><div><h3 class=\"ds-step-title\">Design</h3><p class=\"ds-step-text\">Fluxos e telas no Figma.</p></div></li></ol><div class=\"ds-next\"><p>O primeiro passo é o diagnóstico.</p><a class=\"ds-next-link\" href=\"#\">Falar sobre um projeto</a></div>",
+      "css": ".ds-steps { max-width: 640px; margin: 0; padding: 0; list-style: none; } .ds-step { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 20px; padding-bottom: 40px; } .ds-step:last-child { padding-bottom: 0; } .ds-step:not(:last-child)::before { content: ''; position: absolute; left: 20px; top: 48px; bottom: 8px; width: 1px; background: rgba(0, 229, 229, 0.14); } .ds-step-n { display: grid; place-items: center; width: 40px; height: 40px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 600; color: #00e5e5; background: #0f151c; border: 1px solid rgba(0, 229, 229, 0.35); border-radius: 4px; box-shadow: 0 0 18px -8px #00e5e5; } .ds-step-title { margin: 8px 0 6px; font-family: Geist, system-ui, sans-serif; font-size: 19px; font-weight: 600; line-height: 1.3; color: #e6edf3; } .ds-step-text { margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: #9fb0c0; } .ds-next { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; max-width: 640px; margin-top: 32px; padding-left: 60px; } .ds-next p { margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 16px; color: #9fb0c0; } .ds-next-link { display: inline-flex; align-items: center; min-height: 44px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 600; color: #00adb5; text-decoration: none; transition: color 0.2s ease; } .ds-next-link:hover { color: #00e5e5; text-shadow: 0 0 12px rgba(0, 229, 229, 0.45); } .ds-next-link:focus-visible { outline: 1px solid #00e5e5; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Quarto às Duas da Manhã",
+    "overview": "O portfólio público é uma sessão de terminal aberta dentro do quarto do Lucas. A capa não é uma ilustração ao lado do texto: é o próprio quarto, em pixel art (1536×1024), fixo atrás da página inteira. O Lucas está de costas na mesa, com dois monitores ligados; a Mia caça um bug no chão, a Callie dorme sob a luminária e o letreiro `</>` pisca de vez em quando. Os monitores não são pintados: o da esquerda espelha a página ao vivo enquanto o visitante rola, e o da direita digita o código da seção que está sendo lida. O site e a cena são a mesma máquina.\n\nSobre esse fundo, a interface fala como um terminal: noite azul-grafite, fósforo ciano, prompts reais (`@luucasviana:~$ ls projetos/`), texto que se digita, cursor que pisca, linhas de varredura de CRT. A densidade é baixa e a hierarquia é feita por três vozes tipográficas, não por cartões empilhados: abaixo da capa, o texto corre solto numa coluna de leitura que para antes dos monitores, e só as janelas opacas (telas de projeto, o rascunho de e-mail) avançam sobre o quarto. A personalidade serve à clareza: a cena encolhe antes de apertar o texto, escurece depois da capa para não brigar com a leitura e para por completo quando o visitante pede menos movimento.\n\nRejeições confirmadas pelo build: tema claro, cantos arredondados acima de 4 px, sombras de projeção (a profundidade vem de brilho e de camadas translúcidas) e qualquer animação que continue rodando com `html[data-motion=\"reduced\"]`.",
+    "keyCharacteristics": [
+      "Um quarto em pixel art fixo atrás da página, com monitores vivos (espelho da página e editor de código).",
+      "Paleta noturna com um acento de fósforo ciano; o âmbar é a ação principal; violeta e verde são cores de sintaxe e de estado.",
+      "Três vozes tipográficas: VT323 para nomes e títulos, JetBrains Mono para tudo que é \"do terminal\", Geist para a leitura corrida.",
+      "Texto corrido numa coluna de leitura que nunca cruza os monitores; só janelas opacas passam para a direita.",
+      "Um único raio (4 px) e bordas finas de fósforo translúcido.",
+      "Movimento em passos (digitação, piscar, letreiro) que desliga inteiro com `html[data-motion=\"reduced\"]`."
+    ],
+    "rules": [
+      {
+        "name": "A Regra do Fósforo Único",
+        "body": "Ciano é o único acento de interface. Violeta e verde aparecem como cor de sintaxe ou de estado, em texto curto ou em pontos de 7 px, nunca como fundo de bloco ou tema de seção.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra do Âmbar Único",
+        "body": "Âmbar preenche só o botão da ação principal, e só um por tela (capa e contato). Fora disso, é texto curto (o ponto do subtítulo, o botão de movimento ativado). Nunca é fundo de bloco nem tema de seção.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra do Contraste Sob Varredura",
+        "body": "Toda cor de texto é medida com a camada de scanlines por cima; nenhum texto informativo fica abaixo de 4,5:1, inclusive o apagado.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra das Três Vozes",
+        "body": "VT323 só para nomes (pessoa, seção, projeto); JetBrains Mono para tudo que o terminal \"imprime\" (comandos, dados, rótulos); Geist para frases que alguém precisa ler, inclusive títulos de serviço e de etapa. Uma frase longa em VT323 ou um parágrafo em mono está errado.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra do VT323 Sem Peso",
+        "body": "VT323 existe em um peso só (400). Hierarquia nele vem de tamanho e aura, nunca de negrito sintético.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra da Coluna Intocável",
+        "body": "O texto da capa nunca fica mais estreito que `col-min`. Quando falta espaço, quem cede é o quarto (encolhe e se funde na página), nunca a coluna.",
+        "section": "layout"
+      },
+      {
+        "name": "A Regra da Parede Escura",
+        "body": "Texto sobre a cena só onde a arte é parede escura (à esquerda de x 700). Nada de texto sobre os monitores, as gatas ou o Lucas.",
+        "section": "layout"
+      },
+      {
+        "name": "A Regra da Coluna de Leitura",
+        "body": "Abaixo da capa, todo texto corrido fica em `--t-read`, 32 px antes do monitor esquerdo. O que passa para a direita é sempre uma janela opaca, que cobre o monitor inteiro com a moldura; nunca texto solto, nunca um painel translúcido.",
+        "section": "layout"
+      },
+      {
+        "name": "A Regra do Brilho, Não da Sombra",
+        "body": "Tudo que \"sobe\" acende: aura sem deslocamento, na cor do acento. Sombra escura deslocada não pertence a este mundo.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do ler cada cor e fonte dos tokens do tema (`--t-*` em `.term`); o tema é escopado em `.term`.",
+      "Do manter a coluna de texto da capa em no mínimo 420 px a partir de 1100 px e 360 px abaixo; se faltar espaço, encolha o quarto.",
+      "Do manter todo texto corrido das seções em `--t-read`; o que precisar ir para a direita entra numa janela opaca (`.t-shot`) com 20 px de vão, cobrindo o monitor com a moldura.",
+      "Do empilhar abaixo de 1200 px, com a tela antes do texto.",
+      "Do posicionar qualquer elemento novo da cena em pixels do quadro de 1536×1024, convertidos para porcentagem.",
+      "Do abrir cada seção com um prompt de comando plausível e um título humano em VT323.",
+      "Do usar o botão âmbar só para a ação principal, um por tela, com o fantasma ao lado para a secundária.",
+      "Do imprimir dados (tipo, stack, status) como ficha `chave valor` em mono, não como selos ou etiquetas.",
+      "Do fazer toda animação nova parar com `html[data-motion=\"reduced\"]` e não esconder conteúdo fora do modo `full`.",
+      "Do manter alvos de toque de no mínimo 44 px e foco visível de 1 px em brilho.",
+      "Do usar ícones Lucide (traço 1,75 no dock) ou SVG de marca; símbolos de texto só como texto de terminal (`$`, `~`, `[ OK ]`, o cursor `▍`)."
+    ],
+    "donts": [
+      "Don't usar raio diferente de 4 px nem sombra escura deslocada; elevação é brilho.",
+      "Don't usar âmbar, violeta ou verde como fundo de bloco ou cor de tema de seção; o âmbar só preenche o botão principal.",
+      "Don't pôr texto sobre os monitores, as gatas ou o Lucas; texto só sobre a parede escura, dentro da coluna de leitura ou sobre superfícies do tema.",
+      "Don't embrulhar o texto das seções em cartões ou janelas; a janela é para telas e para o rascunho, não para parágrafos.",
+      "Don't escrever parágrafos em VT323 ou em mono; leitura corrida é Geist.",
+      "Don't criar movimento que continue com `html[data-motion=\"reduced\"]` ou que rode com a cena fora da tela.",
+      "Don't criar variante de tema claro; o portfólio é sempre noite."
+    ]
+  }
+}
