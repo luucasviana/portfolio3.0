@@ -82,7 +82,7 @@
 
 /* ---------- Capa ---------- */
 .lema {
-  font-family: var(--font-titulo);
+  font-family: var(--font-larga);
   font-weight: 640;
   font-stretch: extra-expanded;
   letter-spacing: -0.05em;
@@ -288,7 +288,7 @@
   left: var(--margem);
   top: var(--topo);
   margin-top: 0.045em; /* o pingo do i não encosta no cabeçalho */
-  font-family: var(--font-titulo);
+  font-family: var(--font-larga);
   font-size: var(--letra);
   font-weight: 640;
   font-stretch: extra-expanded;
@@ -741,6 +741,7 @@
   /* na letra estreita, o ajuste entre pares juntaria "fá" e "TV" numa peça só */
   .nome,
   .lema {
+    font-family: var(--font-alta);
     font-stretch: condensed;
     font-weight: 680;
     font-kerning: none;

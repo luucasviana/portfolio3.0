@@ -96,7 +96,7 @@ Uma família, dois papéis. Google Sans Flex na frente, Google Sans Code no vers
 - Na estreita, o espaço entre as letras é de -0.02em, sem ajuste entre pares. Mais apertado, "fá" e "TV" viram uma peça só.
 - No verso, o nome vira só contorno, com 3 px de traço.
 - Texto corrido com no máximo 25 em de largura.
-- Os títulos têm um arquivo de fonte só deles (`src/app/fontes/titulos.woff2`, 32 KB), que chega junto com a página: com a letra reserva, encolheriam e saltariam para o lugar.
+- Os títulos têm um arquivo de fonte só deles (`src/app/fontes/titulos.woff2`, 32 KB), que chega junto com a página: com a letra reserva, encolheriam e saltariam para o lugar. O arquivo entra como duas famílias, `--font-larga` e `--font-alta`, cada uma presa numa largura: o canvas do Safari ignora `font-stretch` e desenharia os títulos na largura normal.
 
 ## Layout
 
