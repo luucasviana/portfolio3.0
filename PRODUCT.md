@@ -20,7 +20,8 @@ Desenvolvedor com especialidade em UI, UX e inteligência artificial. A mesma pe
 
 ## Operating Context
 
-- Página única, uma tela por cena, nesta ordem: capa, sete projetos e contato.
+- A página inicial tem uma tela por cena, nesta ordem: capa, sete projetos e contato.
+- Cada projeto tem também a própria página, em `/projetos/<id>`, com mais texto, para o Google mostrar um por um. O "Saiba mais" da cena leva até ela.
 - Os projetos são separados por tipo: cinco produtos web, um widget (Camarote) e um programa de jogo (Comparsa).
 - O texto, o link e as cores de cada projeto ficam em `src/portfolio/conteudo.ts`, e as imagens em `public/projetos`. Os textos de botão, do contato e das páginas de erro ficam no componente de cada um.
 - O link é muito compartilhado em redes e aplicativos de mensagem, então a prévia de compartilhamento importa.

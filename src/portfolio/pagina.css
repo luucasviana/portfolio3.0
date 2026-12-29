@@ -1,0 +1,245 @@
+/* ==========================================================================
+   A página de um projeto: rolagem comum, na cor da cena dele. A frente em
+   cima, o verso embaixo, separados pelo mesmo corte em diagonal da lista.
+   ========================================================================== */
+
+.projeto {
+  --margem: max(clamp(20px, 3cqw, 64px), env(safe-area-inset-left), env(safe-area-inset-right));
+  --letra: calc((100cqw - 2 * var(--margem)) / var(--em-larga));
+  --corte: 7cqw;
+  container-type: inline-size;
+  background: var(--fundo);
+  color: var(--tinta);
+}
+.projeto > * {
+  padding-inline: var(--margem);
+}
+.projeto p,
+.projeto dd {
+  text-wrap: pretty;
+}
+.projeto h2 {
+  font-size: clamp(1.875rem, 3.4cqw, 3.5rem);
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.imagem-inteira {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Cabeçalho ---------- */
+.projeto-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 80px;
+  font-size: min(1em, 4.7cqw);
+  font-weight: 600;
+}
+.projeto-topo nav {
+  display: flex;
+  gap: clamp(16px, 3cqw, 48px);
+}
+.projeto-topo a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+/* ---------- Frente ---------- */
+.projeto-nome {
+  margin-left: calc(var(--recuo-larga) * -1em);
+  font-family: var(--font-titulo);
+  font-size: var(--letra);
+  font-weight: 640;
+  font-stretch: extra-expanded;
+  letter-spacing: -0.05em;
+  line-height: 0.86;
+  white-space: nowrap;
+}
+.projeto-frente .imagem-inteira {
+  position: relative; /* cobre o pé do nome, como na cena */
+  margin-top: calc(var(--letra) * var(--sobe, -0.12));
+}
+/* sem a perna do "p", o nome vira outro */
+[data-projeto="comparsa"] {
+  --sobe: 0.14;
+}
+.projeto-texto {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  max-width: 30em;
+}
+.projeto-tipo {
+  font-size: var(--text-rotulo);
+  color: var(--apoio);
+}
+.projeto-texto .botao {
+  margin-top: 10px;
+}
+.projeto-aviso {
+  margin-top: 10px;
+  font-weight: 560;
+}
+
+/* ---------- O que tem nele ---------- */
+.projeto-partes {
+  display: grid;
+  gap: 28px;
+  padding-block: clamp(56px, 8cqw, 128px) calc(var(--corte) + clamp(56px, 7cqw, 112px));
+}
+.projeto-partes dl {
+  display: grid;
+  gap: 28px clamp(32px, 5cqw, 80px);
+}
+.projeto-partes dt {
+  font-weight: 640;
+}
+.projeto-partes dd {
+  max-width: 27em;
+  color: var(--apoio);
+}
+
+/* ---------- Verso ---------- */
+.projeto-verso {
+  margin: calc(var(--corte) * -1) calc(var(--margem) * -1) 0;
+  padding: calc(var(--corte) + clamp(40px, 5cqw, 80px)) var(--margem) clamp(56px, 7cqw, 112px);
+  clip-path: polygon(0 var(--corte), 100% 0, 100% 100%, 0 100%);
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: var(--font-verso);
+}
+.projeto-verso h2 {
+  font-family: var(--font-frente);
+}
+.projeto-verso p {
+  color: var(--apoio);
+}
+.projeto-verso h3 {
+  margin-top: 14px;
+  font-size: var(--text-rotulo);
+  font-weight: 560;
+}
+.projeto-verso ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1em;
+  margin-top: -8px;
+  color: var(--apoio);
+}
+.projeto-verso h3 + p {
+  margin-top: -8px;
+}
+
+/* ---------- Outros projetos ---------- */
+.projeto-outros {
+  position: relative;
+  margin-top: -1px; /* sem isso, a cor da frente aparece como um fio entre os dois pretos */
+  display: grid;
+  gap: 40px;
+  justify-items: start;
+  padding-block: 40px max(56px, env(safe-area-inset-bottom));
+  background: var(--fundo);
+  color: var(--tinta);
+}
+.projeto-outros nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px clamp(40px, 7cqw, 120px);
+}
+.projeto-outros h2 {
+  font-size: var(--text-rotulo);
+  font-weight: 420;
+  letter-spacing: 0;
+  color: var(--apoio);
+}
+.projeto-outros a:not(.botao) {
+  display: inline-block;
+  padding: 6px 0;
+  font-size: clamp(1.75rem, 3cqw, 2.75rem);
+  font-weight: 640;
+  font-stretch: condensed;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--tinta);
+}
+.projeto-outros [aria-current] .palavra {
+  text-decoration: underline 2px;
+  text-underline-offset: 6px;
+}
+
+/* ---------- Tela larga: imagem de um lado, texto do outro, como na cena ---------- */
+@container (min-width: 900px) {
+  .projeto-frente,
+  .projeto-verso {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    column-gap: clamp(32px, 4cqw, 80px);
+    align-items: center;
+  }
+  .projeto-nome {
+    grid-column: 1 / -1;
+  }
+  .projeto-frente .projeto-texto {
+    padding-top: 24px;
+  }
+  [data-foto="direita"] .projeto-frente {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  }
+  [data-foto="direita"] .projeto-frente .imagem-inteira {
+    grid-area: 2 / 2;
+  }
+  [data-foto="esquerda"] .projeto-verso {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  }
+  [data-foto="esquerda"] .projeto-verso .imagem-inteira {
+    grid-area: 1 / 2;
+  }
+  /* uma linha por grupo: o nome dele à esquerda, os projetos ao lado */
+  .projeto-outros nav {
+    display: grid;
+    gap: 12px;
+  }
+  .projeto-outros nav > div {
+    display: grid;
+    grid-template-columns: 11em 1fr;
+    align-items: baseline;
+  }
+  .projeto-outros ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 36px;
+  }
+  .projeto-partes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  }
+  .projeto-partes dl {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Tela estreita: a letra estica para cima e a imagem ocupa a largura toda ---------- */
+@container (max-width: 899px) {
+  .projeto-topo {
+    min-height: 68px;
+  }
+  .projeto-nome {
+    --letra: calc((100cqw - 2 * var(--margem)) / var(--em-alta));
+    margin-left: calc(var(--recuo-alta) * -1em);
+    font-stretch: condensed;
+    font-weight: 680;
+    font-kerning: none;
+    letter-spacing: -0.02em;
+  }
+  .projeto-frente .imagem-inteira {
+    --letra: calc((100cqw - 2 * var(--margem)) / var(--em-alta));
+  }
+  .projeto .imagem-inteira {
+    margin-bottom: 28px;
+  }
+}

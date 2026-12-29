@@ -129,6 +129,9 @@ O catálogo está em `src/components/ui/README.md`.
 - **Campo**: de uma linha ou de várias, com o rótulo sempre visível à esquerda, na mesma linha de base do texto. Encostados, os campos dividem a borda e formam uma ficha, como o cabeçalho de uma carta. O de várias linhas mostra só linhas inteiras. No foco, a borda passa de 1,5 px para 3 px.
 - **Isca**: campo que ninguém vê e só robô preenche.
 - **Copiavel**: texto que se copia com um clique. Hoje, só o e-mail. Se o navegador negar a cópia, o texto fica selecionado.
+- **Elo**: link curto com uma seta, na linha de um texto. É o "Saiba mais" das cenas. Não tem sublinhado parado, porque o canvas não o desenha.
+- **ImagemInteira**: a montagem do projeto fora do palco, sem se separar em duas peças.
+- **Página de projeto** (`src/portfolio/PaginaProjeto.tsx`): rolagem comum, sem lâminas. A frente em cima, na cor do projeto, e o verso embaixo, em breu, separados pelo corte em diagonal da lista. As imagens de compartilhamento, em `public/projetos/compartilhar`, são fotos do alto dela em 1200x630.
 - **PaginaSimples**: título, frase e uma saída, para a 404 e os erros.
 - **Cabeçalho**: fica acima das lâminas, e cada pedaço de palavra assume a cor da lâmina que está passando embaixo dele. Na lista, acompanha a rolagem na cor da cena.
 - **Índice**: os sete projetos em três grupos (produtos web, widget, programa de jogo). Em tela estreita, ele se abre com as próprias lâminas: elas viram para o breu de cima para baixo e os nomes aparecem ali.

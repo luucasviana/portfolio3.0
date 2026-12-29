@@ -370,6 +370,16 @@
 .tipo {
   font-size: var(--text-rotulo);
   color: var(--apoio);
+  white-space: nowrap;
+}
+.elo-da-cena {
+  margin-left: 1em;
+}
+/* onde a linha é curta, o sistema fica só na página do projeto, e o link cabe inteiro */
+@media (max-width: 379px), (min-width: 560px) and (max-width: 1240px) and (min-height: 561px) and (min-aspect-ratio: 5/4) {
+  .sistema {
+    display: none;
+  }
 }
 .frase {
   line-height: 1.34;

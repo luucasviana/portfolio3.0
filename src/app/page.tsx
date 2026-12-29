@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL, TITULO_BUSCA } from "@/lib/site";
-import { PERFIL, PROJETOS } from "@/portfolio/conteudo";
+import { emJsonLd, LUCAS, SITE, SITE_DESCRIPTION, SITE_TITLE, SITE_URL, TITULO_BUSCA } from "@/lib/site";
+import { enderecoDe, PERFIL, PROJETOS } from "@/portfolio/conteudo";
 import { Portfolio } from "@/portfolio/Portfolio";
 
 export const metadata: Metadata = {
@@ -10,10 +10,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
 };
 
-const LUCAS = { "@id": `${SITE_URL}/#lucas` };
-const SITE = { "@id": `${SITE_URL}/#site` };
-
-/** O que o Google lê: de quem é o site e quais projetos Lucas fez. Tudo sai de `conteudo.ts`. */
+/** O que o Google lê: de quem é o site e quais projetos Lucas fez, cada um com a sua página. Tudo sai de `conteudo.ts`. */
 const dadosEstruturados = {
   "@context": "https://schema.org",
   "@graph": [
@@ -44,11 +41,12 @@ const dadosEstruturados = {
           position: i + 1,
           item: {
             "@type": "CreativeWork",
-            "@id": `${SITE_URL}/#${p.id}`,
+            "@id": `${SITE_URL}${enderecoDe(p)}#projeto`,
             name: p.nome,
             description: p.frase,
             creator: LUCAS,
-            ...(p.link && { url: p.link.href }),
+            url: `${SITE_URL}${enderecoDe(p)}`,
+            ...(p.link && { sameAs: p.link.href }),
           },
         })),
       },
@@ -59,7 +57,7 @@ const dadosEstruturados = {
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: emJsonLd(dadosEstruturados) }} />
       <Portfolio />
     </>
   );

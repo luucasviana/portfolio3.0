@@ -53,3 +53,12 @@ export function IconeVirar() {
     </svg>
   );
 }
+
+/** Leva a outra página do site. */
+export function IconeSeguir() {
+  return (
+    <svg {...base}>
+      <path d="M5 12H18M12 6L18 12L12 18" />
+    </svg>
+  );
+}

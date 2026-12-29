@@ -36,8 +36,9 @@ node scripts/ds-check.mjs --report docs/design-system-audit.md
 | `Botao.tsx` | Botao |
 | `Campo.tsx` | Campo, Isca |
 | `Copiavel.tsx` | Copiavel |
-| `Icones.tsx` | IconeCopiar, IconeDescer, IconeEnviar, IconeFeito, IconeSair, IconeVirar |
-| `Imagem.tsx` | Imagem |
+| `Elo.tsx` | Elo |
+| `Icones.tsx` | IconeCopiar, IconeDescer, IconeEnviar, IconeFeito, IconeSair, IconeSeguir, IconeVirar |
+| `Imagem.tsx` | Imagem, ImagemInteira |
 | `PaginaSimples.tsx` | PaginaSimples |
 | `Palavra.tsx` | Palavra |
 

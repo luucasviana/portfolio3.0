@@ -23,6 +23,19 @@ export type Imagem = {
   descricao: string;
 };
 
+/** O que só aparece na página do projeto, em `/projetos/<id>`. */
+export type Detalhe = {
+  /** O assunto do projeto em poucas palavras: vem depois do nome, no título do Google. */
+  assunto: string;
+  /** O texto do Google e do compartilhamento, com até 155 letras. */
+  resumo: string;
+  abertura: string;
+  partes: { nome: string; texto: string }[];
+  /** Em que pé está, sem prometer o que ainda não existe. */
+  situacao: string;
+  porDentro: string;
+};
+
 export type Projeto = {
   id: string;
   nome: string;
@@ -44,6 +57,7 @@ export type Projeto = {
   forma: Forma;
   frente: Paleta;
   verso: Paleta;
+  detalhe: Detalhe;
 };
 
 /** O preto do verso de todas as cenas. */
@@ -73,6 +87,19 @@ export const PROJETOS: Projeto[] = [
     forma: "pata",
     frente: { fundo: "#5b1fb4", tinta: "#ffffff", apoio: "#e4d5ff", acento: "#ffffff" },
     verso: { fundo: BREU, tinta: "#c79bff", apoio: "#a99cc0", acento: "#c79bff" },
+    detalhe: {
+      assunto: "adoção de pets com match",
+      resumo: "Plataforma de adoção com match entre pessoas e pets, mapa de parceiros e painel para ONGs e abrigos. Projeto de Lucas Viana.",
+      abertura: "O AdotePet junta quem quer adotar, os pets que esperam uma casa e as organizações que cuidam deles. É gratuito para quem adota e para ONGs e abrigos.",
+      partes: [
+        { nome: "Match com cada pet", texto: "Cada pet da lista mostra a porcentagem de match com quem está procurando." },
+        { nome: "Busca com filtros", texto: "Espécie, sexo, porte e origem. O cartão traz idade, cidade, distância e a organização responsável." },
+        { nome: "Mapa AdotePet", texto: "Mostra num mapa os parceiros que ficam por perto." },
+        { nome: "Painel da organização", texto: "ONGs e abrigos cadastram os pets, acompanham os pedidos de adoção e cuidam da equipe." },
+      ],
+      situacao: "Em lançamento. Em adotepet.org já dá para pedir um aviso de quando abrir.",
+      porDentro: "Quem adota, quem cuida de uma organização e quem administra a plataforma têm telas separadas. O Supabase cuida da entrada de cada perfil e guarda os dados.",
+    },
   },
   {
     id: "sofaiptv",
@@ -94,6 +121,19 @@ export const PROJETOS: Projeto[] = [
     forma: "tela",
     frente: { fundo: "#ffae0d", tinta: "#1d1406", apoio: "#5c3d05", acento: "#1d1406" },
     verso: { fundo: BREU, tinta: "#ffb020", apoio: "#b8a27a", acento: "#ffb020" },
+    detalhe: {
+      assunto: "player de IPTV para a TV",
+      resumo: "Player de IPTV para a TV da sala, com a lista cadastrada pelo celular: 84 telas desenhadas e demonstração na web. Projeto de Lucas Viana.",
+      abertura: "O SofáIPTV foi desenhado para Roku, Android TV, Google TV e TV Box. A pessoa cadastra a lista pelo celular e assiste na TV.",
+      partes: [
+        { nome: "84 telas", texto: "São 50 do app de TV, 8 do site, 22 dos painéis do dono e do parceiro e 4 do guia de design." },
+        { nome: "Três papéis", texto: "Na demonstração, dá para ser cliente, dono ou parceiro e ver a mesma venda passar por cada um." },
+        { nome: "Quando algo dá errado", texto: "Lista que não carrega, TV sem internet, busca sem resultado e plano vencido têm tela própria." },
+        { nome: "Guia de design", texto: "Cores, letras, formas e componentes reunidos num lugar só." },
+      ],
+      situacao: "O design está pronto e a parte web funciona em demonstração, com dados inventados. O app de TV ainda não começou a ser programado.",
+      porDentro: "O banco da demonstração é um Postgres que roda dentro do navegador, com o PGlite. O que a pessoa faz ali fica só no navegador dela.",
+    },
   },
   {
     id: "ecoaai",
@@ -116,6 +156,19 @@ export const PROJETOS: Projeto[] = [
     forma: "eco",
     frente: { fundo: "#f3e4d6", tinta: "#4a2338", apoio: "#7b5267", acento: "#4a2338" },
     verso: { fundo: BREU, tinta: "#ff9ad5", apoio: "#bd9db0", acento: "#ff9ad5" },
+    detalhe: {
+      assunto: "posts de Instagram com IA",
+      resumo: "Posts de Instagram para o comércio do bairro: a pessoa conta o que quer divulgar e a IA faz arte e legenda. Projeto de Lucas Viana.",
+      abertura: "O Ecoaai é para o comércio que precisa aparecer no Instagram. A pessoa conta o que quer divulgar, e a IA entrega a arte e a legenda.",
+      partes: [
+        { nome: "Post único ou carrossel", texto: "A criação começa pelo formato, direto do painel." },
+        { nome: "Revisão antes de publicar", texto: "O post fica em rascunho até alguém revisar." },
+        { nome: "A semana à vista", texto: "O painel mostra o que já saiu, o que está agendado e os dias vazios." },
+        { nome: "No computador e no celular", texto: "O mesmo painel se adapta às duas telas." },
+      ],
+      situacao: "Em desenvolvimento. Ainda não está aberto ao público.",
+      porDentro: "O painel é feito com Next.js e React. O Claude é a IA do projeto, e os dados ficam no Supabase.",
+    },
   },
   {
     id: "na-meta",
@@ -137,6 +190,19 @@ export const PROJETOS: Projeto[] = [
     forma: "barras",
     frente: { fundo: "#2465c8", tinta: "#ffffff", apoio: "#dbe9ff", acento: "#ffffff" },
     verso: { fundo: BREU, tinta: "#5aa9ff", apoio: "#93a7c0", acento: "#5aa9ff" },
+    detalhe: {
+      assunto: "desafios para motoristas de aplicativo",
+      resumo: "Desafios de faturamento para motoristas e entregadores: cada um lança o valor do dia e o ranking se atualiza. Projeto de Lucas Viana.",
+      abertura: "Muito grupo de motoristas e entregadores já faz desafio de faturamento, somando print por print. No Na Meta, quem organiza cria o desafio, manda o link e o ranking se monta sozinho.",
+      partes: [
+        { nome: "Um link por desafio", texto: "Quem organiza define a meta, o período e as regras. Quem abre o link escolhe se participa." },
+        { nome: "Um lançamento por dia", texto: "O valor do dia entra em todos os desafios de que a pessoa participa." },
+        { nome: "Ranking que se atualiza", texto: "Quem ainda não lançou fica sem colocação. No fim do prazo, sai o resultado oficial." },
+        { nome: "Placar pronto para postar", texto: "O ranking do momento vira uma imagem no formato de story." },
+      ],
+      situacao: "No ar. Quem cria a conta ganha um crédito para o primeiro desafio.",
+      porDentro: "O Na Meta não entra no aplicativo de corrida de ninguém: quem lança o faturamento é a própria pessoa. Os dados ficam no Supabase.",
+    },
   },
   {
     id: "lp-sneakers",
@@ -158,6 +224,19 @@ export const PROJETOS: Projeto[] = [
     forma: "passos",
     frente: { fundo: "#c9291a", tinta: "#fff1e2", apoio: "#ffe4d6", acento: "#fff1e2" },
     verso: { fundo: BREU, tinta: "#ff7857", apoio: "#c49b90", acento: "#ff7857" },
+    detalhe: {
+      assunto: "página da Franca Sneakers",
+      resumo: "Página da Franca Sneakers, loja de tênis de Simão Dias (SE) que atende pelo WhatsApp e envia para todo o Brasil. Projeto de Lucas Viana.",
+      abertura: "A Franca Sneakers é uma loja de tênis de dois irmãos, em Simão Dias, Sergipe. A página apresenta a loja e leva a conversa para o WhatsApp.",
+      partes: [
+        { nome: "Modelos em destaque", texto: "Cada tênis aparece grande, com a marca, o nome e uma frase curta." },
+        { nome: "Conversa no WhatsApp", texto: "O botão está no começo e no fim da página." },
+        { nome: "A história da loja", texto: "Quem são, de onde vendem e como atendem." },
+        { nome: "Para todo o Brasil", texto: "A página conta que a loja envia para outros estados." },
+      ],
+      situacao: "No ar.",
+      porDentro: "É uma página só, feita com React e Vite. O estilo é CSS, sem biblioteca de componentes.",
+    },
   },
   {
     id: "camarote",
@@ -180,6 +259,19 @@ export const PROJETOS: Projeto[] = [
     forma: "farol",
     frente: { fundo: "#0d4a63", tinta: "#ffe2a6", apoio: "#bfdbe4", acento: "#ffe2a6" },
     verso: { fundo: BREU, tinta: "#ffd27a", apoio: "#b5a78a", acento: "#ffd27a" },
+    detalhe: {
+      assunto: "widget do Claude Code para Windows",
+      resumo: "Widget para Windows que mostra o que os agentes do Claude Code estão fazendo e acende quando precisam de você. Projeto de Lucas Viana.",
+      abertura: "O Camarote fica na beira da tela, em cima ou embaixo, e mostra quantas sessões do Claude Code estão trabalhando. Quando o Claude precisa de você, a barrinha acende, mesmo com outro programa aberto.",
+      partes: [
+        { nome: "Responda sem trocar de janela", texto: "Dá para aprovar ou negar um pedido, responder a uma pergunta e abrir a conversa certa." },
+        { nome: "Três temas", texto: "No Mar, cada sessão é um barco. No Campo, uma capivara. No Motor, um anel que gira." },
+        { nome: "Limite da semana", texto: "Para quem usa o Claude Code no terminal, ele mostra quanto do limite já foi." },
+        { nome: "Onde você preferir", texto: "A barrinha pode ficar em cima ou embaixo, em qualquer monitor." },
+      ],
+      situacao: "Disponível para Windows 10 e 11. Funciona só com o Claude Code. É um projeto pessoal, sem vínculo com a Anthropic.",
+      porDentro: "Tudo fica no computador. O Camarote só usa a internet para ver no GitHub se saiu uma versão nova e baixá-la quando a pessoa pede. O código é aberto, com licença MIT.",
+    },
   },
   {
     id: "comparsa",
@@ -201,8 +293,24 @@ export const PROJETOS: Projeto[] = [
     forma: "voz",
     frente: { fundo: "#cbf734", tinta: "#1c1d1f", apoio: "#4c5a12", acento: "#1c1d1f" },
     verso: { fundo: BREU, tinta: "#cbf734", apoio: "#a3ae7c", acento: "#cbf734" },
+    detalhe: {
+      assunto: "tradutor de voz para ROB RUN",
+      resumo: "Tradutor de voz com IA para ROB RUN: ouve os outros jogadores, traduz a fala e sugere a resposta com a pronúncia. Projeto de Lucas Viana.",
+      abertura: "O Comparsa ouve o que os outros jogadores falam, traduz e mostra o texto em letra grande. Ao lado, sugere respostas curtas, com a pronúncia, para a pessoa dizer com a própria voz.",
+      partes: [
+        { nome: "Resposta com pronúncia", texto: "A sugestão vem escrita do jeito que se fala. É só ler em voz alta." },
+        { nome: "Do português para o jogo", texto: "Quer dizer outra coisa? Escreva em português, traduza e leia." },
+        { nome: "O seu tom", texto: "Paz e amigo, Brincalhão, Direto ou um tom que você cria." },
+        { nome: "Sem mexer no jogo", texto: "Do jogo, ele só ouve o som que sai no computador. Não usa o microfone." },
+      ],
+      situacao: "Disponível para Windows 11. É um projeto de fã, sem ligação com a Kefir, a empresa do ROB RUN.",
+      porDentro: "A fala vira texto no próprio computador, com o Whisper, e o som não é gravado nem enviado. Para a IA vai só texto. A pessoa usa a própria chave, e a do Google tem plano grátis. O código é aberto, com licença MIT.",
+    },
   },
 ];
+
+/** A página só do projeto. */
+export const enderecoDe = (p: Projeto) => `/projetos/${p.id}`;
 
 /** A separação que organiza o índice. */
 export const GRUPOS = [
