@@ -9,12 +9,21 @@ import "./globals.css";
 const frente = Google_Sans_Flex({ subsets: ["latin"], axes: ["wdth"], variable: "--fonte-frente", display: "swap", adjustFontFallback: false });
 const verso = Google_Sans_Code({ subsets: ["latin"], variable: "--fonte-verso", display: "swap", preload: false });
 // A Flex só com o alfabeto e os pesos dos títulos: 32 KB, contra 118 da inteira. Eles enchem a tela e precisam chegar junto com ela.
-const titulos = localFont({
+// O mesmo arquivo vira duas famílias, cada uma presa numa largura: o canvas do Safari ignora `font-stretch` e copiaria as duas na normal.
+const larga = localFont({
   src: "./fontes/titulos.woff2",
-  variable: "--fonte-titulos",
+  variable: "--fonte-larga",
   weight: "640 680",
   display: "block",
-  declarations: [{ prop: "font-stretch", value: "75% 151%" }],
+  declarations: [{ prop: "font-stretch", value: "150%" }],
+  adjustFontFallback: false,
+});
+const alta = localFont({
+  src: "./fontes/titulos.woff2",
+  variable: "--fonte-alta",
+  weight: "640 680",
+  display: "block",
+  declarations: [{ prop: "font-stretch", value: "75%" }],
   adjustFontFallback: false,
 });
 
@@ -37,7 +46,7 @@ const ESCOLHE_MODO = `try{var d=document.documentElement;window.cabePalco=functi
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning className={`${frente.variable} ${verso.variable} ${titulos.variable}`}>
+    <html lang="pt-BR" suppressHydrationWarning className={`${frente.variable} ${verso.variable} ${larga.variable} ${alta.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: ESCOLHE_MODO }} />
       </head>

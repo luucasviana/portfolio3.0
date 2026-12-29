@@ -53,7 +53,7 @@
 /* ---------- Frente ---------- */
 .projeto-nome {
   margin-left: calc(var(--recuo-larga) * -1em);
-  font-family: var(--font-titulo);
+  font-family: var(--font-larga);
   font-size: var(--letra);
   font-weight: 640;
   font-stretch: extra-expanded;
@@ -231,6 +231,7 @@
   .projeto-nome {
     --letra: calc((100cqw - 2 * var(--margem)) / var(--em-alta));
     margin-left: calc(var(--recuo-alta) * -1em);
+    font-family: var(--font-alta);
     font-stretch: condensed;
     font-weight: 680;
     font-kerning: none;

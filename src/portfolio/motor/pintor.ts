@@ -133,7 +133,7 @@ const noAparelho = (v: number, arredonda = Math.round) => arredonda(v * devicePi
 /** Prepara a letra igual à do elemento e devolve a distância do topo da linha até a base. */
 function letra(c: CSSStyleDeclaration, x: Ctx) {
   x.font = `${c.fontStyle} ${c.fontWeight} ${LARGURAS[c.fontStretch] ?? "normal"} ${c.fontSize} ${c.fontFamily}`;
-  x.fontKerning = c.fontKerning as CanvasFontKerning;
+  if ("fontKerning" in x) x.fontKerning = c.fontKerning as CanvasFontKerning;
   if ("letterSpacing" in x) x.letterSpacing = c.letterSpacing === "normal" ? "0px" : c.letterSpacing;
   x.fillStyle = c.color;
   return noAparelho(x.measureText("H").fontBoundingBoxAscent);
@@ -142,7 +142,8 @@ function letra(c: CSSStyleDeclaration, x: Ctx) {
 function texto(no: Text, c: CSSStyleDeclaration, x: Ctx) {
   const base = letra(c, x);
   const contorno = parseFloat(c.webkitTextStrokeWidth) || 0;
-  const porLetra = !("letterSpacing" in x) && c.letterSpacing !== "normal";
+  // sem espaço entre letras ou sem como desligar o ajuste entre pares (Safari), cada letra vai para o lugar medido na página
+  const porLetra = (!("letterSpacing" in x) && c.letterSpacing !== "normal") || (!("fontKerning" in x) && c.fontKerning === "none");
   for (const l of linhas(no, porLetra, c.whiteSpaceCollapse === "preserve" || c.whiteSpace.startsWith("pre"))) {
     if (contorno) {
       x.lineWidth = contorno;

@@ -8,7 +8,8 @@
   --color-breu: #0b0c10;
 
   --font-frente: var(--fonte-frente), "Segoe UI", system-ui, sans-serif;
-  --font-titulo: var(--fonte-titulos), var(--fonte-frente), "Reserva", "Segoe UI", system-ui, sans-serif;
+  --font-larga: var(--fonte-larga), var(--fonte-frente), "Reserva", "Segoe UI", system-ui, sans-serif;
+  --font-alta: var(--fonte-alta), var(--fonte-frente), "Reserva", "Segoe UI", system-ui, sans-serif;
   --font-verso: var(--fonte-verso), ui-monospace, "Cascadia Code", monospace;
 
   --text-rotulo: clamp(0.9375rem, 0.75rem + 0.2vw, 1.125rem);
