@@ -1,7 +1,8 @@
 import { Botao } from "@/components/ui/Botao";
+import { Elo } from "@/components/ui/Elo";
 import { IconeSair, IconeVirar } from "@/components/ui/Icones";
 import { Imagem } from "@/components/ui/Imagem";
-import type { Projeto as Dados } from "../conteudo";
+import { type Projeto as Dados, enderecoDe } from "../conteudo";
 import { Cena } from "./Cena";
 
 const VERSO = "A mesma tela em linhas, com o contorno das partes e o nome de cada uma no código.";
@@ -13,6 +14,7 @@ function tamanhos({ ems: [larga, alta], imagem: { proporcao, feixe } }: Dados) {
 }
 
 export function Projeto({ projeto: p }: { projeto: Dados }) {
+  const [tipo, sistema] = p.tipo.split(" para ");
   return (
     <Cena
       id={p.id}
@@ -37,7 +39,15 @@ export function Projeto({ projeto: p }: { projeto: Dados }) {
             </p>
           </div>
           <div className="texto">
-            <p className="tipo">{p.tipo}</p>
+            <p className="tipo">
+              {tipo}
+              {sistema && <span className="sistema"> para {sistema}</span>}
+              <span className="elo-da-cena so-frente">
+                <Elo href={enderecoDe(p)} sobre={`sobre o projeto ${p.nome}`}>
+                  Saiba mais
+                </Elo>
+              </span>
+            </p>
             <p className="frase">{p.frase}</p>
           </div>
         </>

@@ -35,3 +35,25 @@ export function Imagem({ imagem, lado, tamanhos }: Props) {
     </>
   );
 }
+
+/** A mesma imagem fora do palco, sempre inteira. A da frente abre a página, então vem primeiro. */
+export function ImagemInteira({ imagem, lado, tamanhos }: Props) {
+  const url = (largura: number) => `/projetos/${imagem.arquivo}-${lado}-${largura}.webp`;
+  const [menor, maior] = imagem.larguras;
+  const frente = lado === "frente";
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- já sai pronta nos dois tamanhos que a página usa
+    <img
+      className="imagem-inteira"
+      src={url(menor)}
+      srcSet={`${url(menor)} ${menor}w, ${url(maior)} ${maior}w`}
+      sizes={tamanhos}
+      width={maior}
+      height={Math.round(maior / imagem.proporcao)}
+      alt={frente ? imagem.descricao : `${imagem.descricao.split(/[:,]| no | na /)[0]} em linhas, com o contorno das partes da tela.`}
+      loading={frente ? "eager" : "lazy"}
+      fetchPriority={frente ? "high" : "auto"}
+      decoding="async"
+    />
+  );
+}
