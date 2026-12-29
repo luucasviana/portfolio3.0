@@ -1,114 +1,64 @@
-# 🚀 Lucas Viana | Portfólio Professional & Admin Console (v3.0)
+# Portfólio de Lucas Viana
 
-Este repositório contém o portfólio profissional de **Lucas Viana (Desenvolvedor & Designer UI)**, construído sobre uma arquitetura estática dinâmica de alto desempenho utilizando **Next.js 16**, **Tailwind CSS v4** e as integrações da nuvem da Vercel (**Postgres** e **Blob**).
+Site em [luucasviana.com.br](https://luucasviana.com.br). Uma página só, feita de lâminas que torcem: de frente aparece a interface de cada projeto, no verso aparece a estrutura dela.
 
-A aplicação conta com uma landing page SPA (Single Page Application) minimalista de altíssima performance visual para os usuários e um **Console Administrativo** premium e seguro, inspirado nos padrões visuais da biblioteca **shadcn/ui**, permitindo a gestão em tempo real de todo o conteúdo do site sem a necessidade de novos deploys.
+## Rodar
 
----
-
-## 🎨 O Portfólio: Visão Geral do Design & Performance
-
-O portfólio foi desenhado com foco em **estética premium de nível SaaS**, utilizando cores profundas e alto contraste:
-- **Fundo Principal (BG)**: `#12151a` (Escuro profundo sofisticado)
-- **Acento Primário**: `#00adb5` (Ciano elétrico vibrante para indicações ativas, botões e hover)
-- **Efeitos Visuais**: Glassmorphism sutil, gradientes radiais dinâmicos que seguem o movimento e rastro do cursor canvas, animações de fade-in/slide-up coordenadas por *Intersection Observer*.
-- **Sem Placeholders**: Foco absoluto em tipografia limpa (**Plus Jakarta Sans**), badges de tecnologia nítidos e grade de projetos minimalista.
-
----
-
-## 🔒 O Console Administrativo (Admin Portal)
-
-Acessível por `/admin`, o console fornece uma experiência de gerenciamento de conteúdo (CMS pessoal) completa e segura:
-- **Autenticação Segura**: Barreira de login baseada em *cookies* criptografados e verificação de chave mestra via Server Actions.
-- **Visual shadcn/ui**: Card de login centralizado em vidro fosco, inputs padronizados com bordas nítidas, rótulos legíveis em tons Slate e botões primários Teal de alta legibilidade (texto escuro sobre fundo ciano sólido).
-- **Gestão de Perfil**: Edição em tempo real do nome, subtítulo, bio detalhada e upload direto de arquivos via **Vercel Blob** (com badges inteligentes indicando arquivos de Currículo PDF e Certificado ativos).
-- **Gestão de Projetos**: CRUD completo em lista vertical. Criação e edição de cards de projetos, tags de tecnologias, links principais e secundários em tempo real.
-- **Empresas & Logos**: Controle das logos textuais e gráficas das empresas participantes do carrossel infinito da página principal.
-- **Conexões & Redes**: Ativação, desativação (visibilidade) e edição instantânea de links de redes sociais (WhatsApp, E-mail, GitHub, LinkedIn, Instagram).
-
----
-
-## 🛠️ Stack Tecnológica
-
-- **Framework Core**: [Next.js 16](https://nextjs.org/) (App Router & Server Actions)
-- **Linguagem**: [TypeScript](https://www.typescriptlang.org/)
-- **Estilização (CSS)**: [Tailwind CSS v4](https://tailwindcss.com/) & Vanilla CSS customizado para o motor de animações
-- **Banco de Dados Relacional**: [Vercel Postgres](https://vercel.com/docs/storage/vercel-postgres) (powered by Neon Serverless)
-- **Armazenamento de Arquivos**: [Vercel Blob](https://vercel.com/docs/storage/vercel-blob) (para uploads de arquivos PDF de currículos e certificados)
-- **Tipografia & Ícones**: Google Fonts (Plus Jakarta Sans) e FontAwesome 6 Pro
-
----
-
-## 🚀 Como Iniciar Localmente
-
-### 1. Pré-requisitos
-Certifique-se de ter o **Node.js** (versão 18 ou superior) instalado em sua máquina.
-
-### 2. Configurar Variáveis de Ambiente
-Crie um arquivo chamado `.env.local` na raiz do projeto e configure as seguintes credenciais:
-
-```env
-# Banco de Dados Postgres (Vercel Postgres / Neon)
-POSTGRES_URL="sua_string_de_conexao_aqui"
-POSTGRES_PRISMA_URL="sua_string_de_conexao_prisma_aqui"
-POSTGRES_URL_NON_POOLING="sua_string_de_conexao_sem_pool_aqui"
-
-# Armazenamento de Arquivos (Vercel Blob Token)
-BLOB_READ_WRITE_TOKEN="seu_token_do_vercel_blob_aqui"
-
-# Senha de Acesso do Painel Administrativo
-ADMIN_PASSWORD="sua_senha_secreta_do_console_aqui"
-```
-
-### 3. Instalar Dependências
-Instale todas as dependências requeridas utilizando o npm:
 ```bash
 npm install
+npm run dev     # http://localhost:3000
+npm run build   # versão de produção
+npm run lint
+npm test        # o motor das lâminas e as regras do contato
+node scripts/ds-check.mjs   # regras do design system
 ```
 
-### 4. Executar Servidor de Desenvolvimento
-Inicie o ambiente de testes local:
-```bash
-npm run dev
-```
-Abra o navegador em [http://localhost:3000](http://localhost:3000) para ver o portfólio. Para gerenciar os dados, acesse `/admin`.
+## Editar o conteúdo
 
-### 5. Compilação para Produção
-Valide o build estático e dinâmico otimizado:
-```bash
-npm run build
-```
+Os projetos (frase, link, cores e imagem), a frase sobre o Lucas e o e-mail ficam em [`src/portfolio/conteudo.ts`](src/portfolio/conteudo.ts). Os textos de botão, do contato e das páginas de erro ficam no componente de cada um.
 
----
+Para incluir um projeto:
 
-## 📁 Estrutura do Código
+1. Monte duas imagens do mesmo tamanho e com o mesmo enquadramento: a tela pronta (`frente`) e o traço da estrutura (`verso`). Os dois lados precisam se encaixar ponto a ponto.
+2. Exporte cada uma em WebP com fundo transparente para `public/projetos`: duas larguras da montagem (`arquivo-frente-1120.webp` e `arquivo-frente-2200.webp`) e, para o celular em pé, as duas peças separadas (`arquivo-frente-grande.webp`, com 1290 px de largura, e `arquivo-frente-pequena.webp`, com 640 px). O Camarote tem ainda a luz do farol numa imagem à parte (`-feixe`), porque ela atravessa a tela.
+3. Acrescente o projeto em `PROJETOS` e o `id` dele no grupo certo de `GRUPOS`. A ordem das duas listas é a ordem das cenas.
+4. Meça o nome em `em` nas duas letras (larga e estreita) e preencha `ems` (largura da tinta) e `recuo` (folga antes da primeira letra): é o que faz o nome ir de margem a margem.
+5. Escolha `foto` (de que lado a imagem fica na tela larga) e `forma` (o jeito de a cena virar). Forma nova se desenha em `src/portfolio/motor/formas.ts`.
 
-```
-├── public/                 # Imagens, favicons e arquivos públicos estáticos
-├── src/
-│   ├── app/                # Next.js App Router
-│   │   ├── admin/          # Console do Administrador
-│   │   │   ├── login/      # Tela de login seguro com design premium
-│   │   │   ├── actions.ts  # Server Actions seguros (CRUD, upload e logout)
-│   │   │   └── AdminDashboardClient.tsx # Painel CMS do dashboard
-│   │   ├── globals.css     # Design system, tokens e animações customizadas
-│   │   ├── layout.tsx      # Layout global da aplicação com imports de fontes
-│   │   └── page.tsx        # Landing Page do Portfólio SPA principal (SSR)
-│   └── lib/
-│       └── db.ts           # Inicializador seguro do cliente SQL do Postgres
-├── package.json            # Manifesto do projeto e dependências da stack
-└── tsconfig.json           # Configuração de tipos estritos do TypeScript
-```
+## Como funciona
 
----
+A página é HTML comum. O palco fica fixo, a rolagem escolhe a cena e um canvas WebGL2 por cima desenha só as lâminas que estão em movimento. Quando elas param, quem aparece é o HTML, com links e campo de verdade.
 
-## ⚡ Deploy em Produção (Vercel)
+| Arquivo | Papel |
+|---|---|
+| `src/portfolio/cenas/` | O HTML de cada cena, com os dois lados |
+| `src/portfolio/motor/palco.ts` | Rolagem, mouse, toque, teclado, menu e troca de cena. A força do mouse e do clique se ajusta aqui (`forca`) |
+| `src/portfolio/motor/fita.ts` | A física: cada lâmina é uma fita de nós ligados por molas |
+| `src/portfolio/motor/formas.ts` | Em que ordem as lâminas viram: o gesto de cada projeto e a onda do clique e do arrasto |
+| `src/portfolio/motor/pintor.ts` | Redesenha um lado da cena num canvas, medindo o HTML |
+| `src/portfolio/motor/fotos.ts` | Abre as imagens num worker, para a animação não travar |
+| `src/portfolio/motor/tela.ts` | WebGL2: texturas e desenho |
+| `src/portfolio/motor/tinta.ts` | O shader, que também é o texto do verso da capa |
+| `src/portfolio/enviaRecado.ts` | Manda a mensagem do contato por e-mail, no servidor. As regras dos campos ficam em `recado.ts` |
+| `src/components/ui/` | Componentes base e o catálogo deles |
 
-O projeto está totalmente configurado para deploy automático na **Vercel**:
-1. Conecte o repositório do GitHub à sua conta Vercel.
-2. Nas configurações do projeto Vercel, adicione as variáveis de ambiente equivalentes ao seu `.env.local` (`POSTGRES_URL`, `BLOB_READ_WRITE_TOKEN`, `ADMIN_PASSWORD`).
-3. Adicione as integrações nativas de **Vercel Postgres** e **Vercel Blob** diretamente no dashboard do projeto.
-4. Ao empurrar as alterações para a branch `main`, a Vercel compila e publica a aplicação automaticamente de ponta a ponta.
+Com movimento reduzido, sem WebGL2, sem JavaScript ou com zoom de 400%, a mesma página vira uma lista comum. É também a lista que sai na impressão, uma cena por folha.
 
----
-*Desenvolvido com carinho e precisão por **Lucas Viana**.*
+No celular, quem só abre o site baixa as imagens das duas primeiras cenas. As outras vêm quando a pessoa troca de cena ou abre o menu.
+
+## Envio do contato
+
+O formulário manda a mensagem pelo [Resend](https://resend.com) para o e-mail que está em `CONTATO`. Quem responde o e-mail já escreve para o visitante. Passam 10 mensagens por dia, no máximo 2 da mesma pessoa. Sem a chave, o envio falha, a página avisa e oferece o endereço.
+
+| Variável | Para quê |
+|---|---|
+| `RESEND_API_KEY` | Obrigatória. Chave criada no painel do Resend |
+| `EMAIL_FROM` | Endereço do remetente, num domínio verificado no Resend. Exemplo: `contato@luucasviana.com.br`. O nome que aparece é sempre "Contato pelo Portfólio" |
+
+Sem `EMAIL_FROM`, o remetente é o de teste do Resend, que só entrega no e-mail do dono da conta. Então, ou a conta é a do mesmo e-mail de `CONTATO`, ou um domínio está verificado.
+
+Para testar no computador, as variáveis vão no `.env.local`, que não entra no git. No site, em Settings, Environment Variables, no projeto da Vercel.
+
+## Publicar
+
+A Vercel publica a branch `main` a cada push.

@@ -1,0 +1,7 @@
+titulos.woff2 é um recorte da Google Sans Flex, versão 5.000 (Copyright 2015 Google LLC), sob a SIL Open Font License 1.1: https://openfontlicense.org
+
+Tem só o que os títulos usam: pesos de 640 a 680, largura de 75 a 151 e o alfabeto do português. Letra que não esteja aqui vem da fonte inteira, um pouco depois.
+
+Para refazer com o fonttools (Python), a partir da fonte variável:
+  fonttools varLib.instancer GoogleSansFlex.ttf wght=640:640:680 wdth=75:100:151 -o recorte.ttf
+  pyftsubset recorte.ttf --text="$(cat alfabeto.txt)" --layout-features=kern,liga,mark,mkmk,ccmp,locl --no-hinting --flavor=woff2 --output-file=titulos.woff2

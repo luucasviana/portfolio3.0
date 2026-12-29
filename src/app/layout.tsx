@@ -1,40 +1,45 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, VT323, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
-import { cn } from "@/lib/utils";
+import { Google_Sans_Code, Google_Sans_Flex } from "next/font/google";
+import localFont from "next/font/local";
+import { CAPA } from "@/portfolio/conteudo";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
-import { PREBOOT_SCRIPT } from "./_portfolio/motion";
-import { InlineScript } from "./_portfolio/InlineScript";
+import "./globals.css";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-
-// Terminal theme fonts for the public portfolio (exposed as CSS variables only)
-const vt323 = VT323({ weight: "400", subsets: ["latin"], variable: "--font-vt323" });
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jbmono" });
+// Mesma família nos dois lados da página: a frente usa a Flex, o verso usa a Code.
+const frente = Google_Sans_Flex({ subsets: ["latin"], axes: ["wdth"], variable: "--fonte-frente", display: "swap", adjustFontFallback: false });
+const verso = Google_Sans_Code({ subsets: ["latin"], variable: "--fonte-verso", display: "swap", preload: false });
+// A Flex só com o alfabeto e os pesos dos títulos: 32 KB, contra 118 da inteira. Eles enchem a tela e precisam chegar junto com ela.
+const titulos = localFont({
+  src: "./fontes/titulos.woff2",
+  variable: "--fonte-titulos",
+  weight: "640 680",
+  display: "block",
+  declarations: [{ prop: "font-stretch", value: "75% 151%" }],
+  adjustFontFallback: false,
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
-  keywords: "sites, web, desenvolvimento, frontend, lucas viana, programador, lucasdev, front-end, website, portfólio, bubble, supabase, nextjs",
   authors: [{ name: "Lucas Viana" }],
   creator: "Lucas Viana",
 };
 
-export const viewport: Viewport = {
-  themeColor: "#0a0e13",
-};
+export const viewport: Viewport = { themeColor: CAPA.frente.fundo, viewportFit: "cover" };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+/**
+ * Escolhe o modo antes da primeira pintura. Com movimento reduzido, sem WebGL2 ou numa janela em que uma cena inteira não
+ * cabe (zoom de 400%), a página é uma lista comum. Também vira lista se, em oito segundos, o código do palco não tiver
+ * chegado. `Palco.tsx` pergunta de novo a `cabePalco` quando algo disso muda.
+ */
+const ESCOLHE_MODO = `try{var d=document.documentElement;window.cabePalco=function(){var l=innerWidth,a=innerHeight;return"WebGL2RenderingContext"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&a>=(l>a&&l>=560?280:440)};var ok=cabePalco();d.dataset.modo=ok?"palco":"lista";if(ok){history.scrollRestoration="manual";setTimeout(function(){var r=document.querySelector("[data-palco-raiz]");if(r&&!("ligado"in r.dataset))d.dataset.modo="lista"},8000)}}catch(e){}`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-br" suppressHydrationWarning className={cn("font-sans", geist.variable, vt323.variable, jetbrainsMono.variable)}>
+    <html lang="pt-BR" suppressHydrationWarning className={`${frente.variable} ${verso.variable} ${titulos.variable}`}>
       <head>
-        {/* Portfolio: sets html[data-motion] / html[data-boot] before first paint */}
-        <InlineScript id="lv-preboot" html={PREBOOT_SCRIPT} />
+        <script dangerouslySetInnerHTML={{ __html: ESCOLHE_MODO }} />
       </head>
       <body>{children}</body>
     </html>

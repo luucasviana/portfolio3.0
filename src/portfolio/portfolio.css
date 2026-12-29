@@ -1,0 +1,1599 @@
+/* ==========================================================================
+   A página é um palco fixo: as cenas ficam empilhadas, a rolagem escolhe qual
+   aparece e o canvas por cima desenha só as lâminas que estão em movimento.
+   Sem JavaScript, sem WebGL ou com movimento reduzido, vira uma lista comum.
+   ========================================================================== */
+
+.pagina {
+  /* um centésimo da altura da cena, que na lista tem um mínimo */
+  --a: max(1svh, 5.6px);
+  /* o iPhone deitado tem a câmera de um dos lados */
+  --margem: max(clamp(20px, 3cqw, 64px), env(safe-area-inset-left), env(safe-area-inset-right));
+  --topo: 80px;
+  --rodape: 40px;
+  /* a que altura do rodapé fica a frase do verso da capa */
+  --sobe: 58px;
+  --lema: min(7.7cqw, 8.6cqw - 14px, 14.8 * var(--a), 17 * var(--a) - 21px); /* a parte em px abre espaço para a costura nas telas menores */
+  /* altura do link para a próxima cena, na mesma linha da dica da capa */
+  --canto-base: 14px;
+  /* sobra da barra do navegador no celular: o conteúdo cabe na altura menor, o fundo ocupa a maior */
+  --sobra: 0px;
+}
+
+/* ---------- Cena ---------- */
+/* a largura sai da cena (`cqw`), e não da janela: na lista há a barra de rolagem ao lado dela */
+.cena {
+  --fundo: var(--f-fundo);
+  --tinta: var(--f-tinta);
+  --apoio: var(--f-apoio);
+  --acento: var(--f-acento);
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--fundo);
+  color: var(--tinta);
+}
+.cena[data-lado="verso"],
+.verso {
+  --fundo: var(--v-fundo);
+  --tinta: var(--v-tinta);
+  --apoio: var(--v-apoio);
+  --acento: var(--v-acento);
+}
+.frente {
+  --fundo: var(--f-fundo);
+  --tinta: var(--f-tinta);
+  --apoio: var(--f-apoio);
+  --acento: var(--f-acento);
+}
+.lado {
+  position: absolute;
+  inset: 0;
+  color: var(--tinta);
+}
+.verso {
+  font-family: var(--font-verso);
+}
+.cena[data-lado="frente"] > .verso,
+.cena[data-lado="verso"] > .frente {
+  opacity: 0;
+  pointer-events: none;
+}
+.cena[data-lado="frente"] .so-verso,
+.cena[data-lado="verso"] .so-frente {
+  visibility: hidden;
+}
+/* os dois rótulos no mesmo lugar: o botão não muda de largura quando a cena vira */
+[data-virar] > :first-child {
+  display: grid;
+}
+[data-virar] > :first-child > * {
+  grid-area: 1 / 1;
+}
+.comum {
+  color: var(--tinta);
+}
+.cena[data-pintando] .botao {
+  transition: none !important;
+}
+
+/* ---------- Capa ---------- */
+.lema {
+  font-family: var(--font-titulo);
+  font-weight: 640;
+  font-stretch: extra-expanded;
+  letter-spacing: -0.05em;
+  line-height: 0.94;
+  font-size: var(--lema);
+}
+.lema span {
+  display: block;
+}
+.papel {
+  max-width: 17em; /* quebra antes de "em UI": a costura passa mais longe */
+  color: var(--apoio);
+}
+.capa-texto {
+  position: absolute;
+  display: grid;
+  gap: clamp(18px, 3 * var(--a), 34px);
+}
+.frente > .capa-texto {
+  left: var(--margem);
+  top: calc(var(--topo) + 5 * var(--a));
+}
+.lado .programo {
+  top: auto;
+  left: auto;
+  right: var(--margem);
+  bottom: calc(var(--rodape) + var(--sobra) + var(--sobe));
+  justify-items: end;
+  text-align: right;
+}
+.dica {
+  position: absolute;
+  right: calc(var(--margem) + 11.75rem);
+  bottom: calc(var(--canto-base) + var(--sobra));
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding-left: 14px;
+  background: var(--fundo); /* o código não passa por trás da frase */
+  color: var(--apoio);
+  white-space: nowrap;
+}
+.cena-capa .verso .lema {
+  padding-left: 0.26em;
+  background: var(--fundo); /* o código para antes da letra */
+}
+/* só linhas inteiras e palavras inteiras: ao lado do título, cada linha acaba antes dele */
+.codigo {
+  --pe: calc(var(--canto-base) + var(--sobra) + 14px);
+  --ate: calc(100cqw - 2 * var(--margem) - 7.4 * var(--lema));
+  --titulo: calc(100 * var(--a) - var(--topo) - var(--rodape) - var(--sobe) - 1.88 * var(--lema));
+  position: absolute;
+  inset: var(--topo) var(--margem) var(--pe);
+  height: round(down, calc(100% - var(--topo) - var(--pe)), 1lh);
+  overflow: hidden;
+  font-family: var(--font-verso);
+  font-size: var(--text-codigo);
+  line-height: 1.72;
+  color: var(--v-apoio);
+}
+.codigo span {
+  display: block;
+  height: 1.72em;
+  max-width: calc(var(--ate) + max(0px, var(--titulo) - (var(--n) + 1) * 1.72em) * 999);
+  overflow: hidden;
+  white-space: pre-wrap;
+}
+/* a prancheta: o desenho desta capa, no mesmo lugar do verso. Aparece na abertura, antes de as lâminas subirem, e quando alguém arrasta o preto */
+.prancheta {
+  /* a base da letra e a entrelinha, em `em`, e onde as guias de cada linha começam, contando do fim dela */
+  --base: 0.81;
+  --linha: 0.94;
+  --guia-um: 7.815;
+  --guia: 6.195;
+  display: none;
+  font-size: clamp(13px, 8px + 0.36cqw, 18px); /* em px: é um desenho, e não texto para ler */
+  color: var(--apoio);
+}
+.prancheta > * {
+  position: absolute;
+}
+.prancheta .so-alta {
+  display: none;
+}
+.prancheta .lema {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--tinta);
+}
+.traco {
+  position: relative;
+  display: inline-block;
+}
+.traco > * {
+  position: absolute;
+}
+.guia {
+  right: -100cqw;
+  width: calc(100cqw + var(--guia) * 1em);
+  height: 1px;
+  background: #ff3870;
+}
+.lema > :first-child .guia {
+  width: calc(100cqw + var(--guia-um) * 1em);
+}
+/* a altura do x */
+.guia + .guia {
+  top: -0.513em;
+}
+.pontos {
+  right: 0;
+  top: -0.8em;
+  overflow: visible;
+}
+.pontos path {
+  stroke: #0f3dff;
+  stroke-width: 54;
+}
+.pontos path + path {
+  stroke: var(--fundo);
+  stroke-width: 28;
+}
+/* as legendas moram no recuo da segunda linha, em cima das guias dela */
+.legenda {
+  --sobre: calc(var(--linha) - var(--base) + 0.513);
+  left: calc(100cqw - var(--margem) - var(--lema) * var(--guia));
+  bottom: calc(var(--rodape) + var(--sobra) + var(--sobe) + var(--lema) * var(--sobre) + 2px);
+}
+.legenda + .legenda {
+  --sobre: calc(var(--linha) - var(--base));
+}
+.prancheta b {
+  margin-right: 0.5em;
+  font-weight: 680;
+  color: var(--tinta);
+}
+.prancheta li span {
+  display: block;
+}
+.ui {
+  right: var(--margem);
+  bottom: calc(var(--rodape) + var(--sobra) + var(--sobe) + var(--lema) * 2 * var(--linha) + var(--respiro, 2.4 * var(--a)));
+}
+.ui ul {
+  display: grid;
+  grid-template-columns: repeat(4, 6.6em);
+  gap: 0.9em;
+  margin-top: 0.7em;
+}
+.ui i {
+  display: block;
+  height: clamp(20px, 5 * var(--a), 56px);
+  margin-bottom: 0.4em;
+}
+.ux,
+.tipo-usado {
+  bottom: calc(var(--canto-base) + var(--sobra) + 14px);
+}
+.ux {
+  left: 31cqw;
+}
+.ux ul {
+  display: grid;
+  gap: 0.4em;
+  margin-top: 0.6em;
+}
+.ux li {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.ux svg {
+  width: 9em;
+  stroke: var(--tinta);
+  stroke-width: 2;
+}
+.tipo-usado {
+  right: calc(var(--margem) + 11.75rem);
+}
+.so-toque {
+  display: none;
+}
+@media (hover: none) {
+  .so-toque {
+    display: inline;
+  }
+  .so-mouse {
+    display: none;
+  }
+}
+
+/* ---------- Projeto ---------- */
+.cena-projeto {
+  --letra: calc((100cqw - 2 * var(--margem)) / var(--em-larga));
+  --botoes: 52px;
+}
+/* a primeira letra encosta na margem pela tinta, não pela caixa dela */
+.nome,
+.lema span {
+  margin-left: calc(var(--recuo-larga) * -1em);
+}
+.nome {
+  position: absolute;
+  left: var(--margem);
+  top: var(--topo);
+  margin-top: 0.045em; /* o pingo do i não encosta no cabeçalho */
+  font-family: var(--font-titulo);
+  font-size: var(--letra);
+  font-weight: 640;
+  font-stretch: extra-expanded;
+  letter-spacing: -0.05em;
+  line-height: 0.86;
+  white-space: nowrap;
+}
+.nome-verso {
+  color: var(--fundo);
+  -webkit-text-stroke: 3px var(--acento);
+  paint-order: stroke fill;
+}
+.foto {
+  position: absolute;
+  /* a imagem cobre só o pé do nome: cresce até lá e, onde a largura não deixa, sobe em vez de se soltar dele */
+  --larg: min(var(--passa, 65cqw), (100 * var(--a) - var(--topo) - var(--letra) * var(--cobre, 0.6) - var(--chao, 26px)) * var(--prop));
+  --alto: calc(var(--larg) / var(--prop));
+  --no: min(100 * var(--a) - var(--chao, 26px) - var(--alto), var(--topo) + var(--letra) * var(--pousa, 0.64) - var(--alto) * var(--borda, 0.01));
+  top: var(--no);
+  right: calc(var(--margem) * 0.4);
+  width: var(--larg);
+  aspect-ratio: var(--prop);
+}
+/* quanto do alto da imagem é só a sombra da janela */
+#comparsa .foto {
+  --borda: 0.032;
+}
+#camarote .foto {
+  --passa: 53.6cqw;
+  --chao: 16px;
+  right: calc(41cqw - var(--larg) / 2);
+}
+.foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* a luz do farol tem a lâmpada no centro e passa atrás do nome e do cartão, de uma borda da tela à outra. As medidas saem da imagem */
+.foto .feixe {
+  position: absolute;
+  z-index: -1;
+  left: -165.77%;
+  top: -10.7%;
+  width: 470%;
+  max-width: none;
+  height: 71.32%;
+  pointer-events: none;
+}
+/* imagem que não veio: a descrição, numa moldura da cor do projeto */
+.foto[data-falhou] img {
+  visibility: hidden;
+}
+.sem-foto {
+  display: none;
+  position: absolute;
+  inset: 12% 6%;
+  place-content: center;
+  padding: 1em;
+  border: 1.5px solid var(--acento);
+  background: var(--fundo);
+  color: var(--apoio);
+  text-align: center;
+}
+.foto[data-falhou] .sem-foto {
+  display: grid;
+}
+.foto .pequena,
+.guarda {
+  display: none;
+}
+.texto {
+  position: absolute;
+  left: var(--margem);
+  bottom: calc(var(--rodape) + var(--sobra) + 52px + 28px);
+  width: min(27cqw, 25em);
+  display: grid;
+  gap: 10px;
+}
+.tipo {
+  font-size: var(--text-rotulo);
+  color: var(--apoio);
+}
+.frase {
+  line-height: 1.34;
+  text-wrap: pretty;
+}
+.feito {
+  line-height: 1.34; /* a da frase: a cena não se mexe ao virar */
+  text-wrap: balance; /* nenhuma tecnologia sobra sozinha na segunda linha */
+}
+.feito li {
+  display: inline-block;
+  margin-right: 1.1em;
+}
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cena-projeto .acoes {
+  position: absolute;
+  left: var(--margem);
+  bottom: calc(var(--rodape) + var(--sobra));
+}
+.aviso {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding-right: 10px;
+  font-weight: 560;
+}
+
+/* metade da tela larga é da imagem; nas cenas do outro lado, o texto fica entre o nome e o canto */
+@media (min-width: 560px) and (min-height: 561px) and (min-aspect-ratio: 5/4) {
+  /* o aparelho para acima do nome da próxima cena */
+  [data-foto="direita"] {
+    --chao: 56px;
+  }
+  #lp-sneakers .foto {
+    --passa: 67.5cqw;
+  }
+  .cena-projeto {
+    --bloco: calc(var(--text-corpo) * 6.7 + var(--text-rotulo) * 1.4 + 10px);
+  }
+  [data-foto="esquerda"] {
+    --coluna: clamp(15.5em, 29cqw, 25em);
+    --bloco: calc(var(--text-corpo) * 5.36 + var(--text-rotulo) * 1.4 + 10px);
+    /* numa janela baixa, sobe para os botões não chegarem ao nome da próxima cena */
+    --desde: min(var(--topo) + var(--letra) * 0.8 + 4 * var(--a), 100 * var(--a) - var(--canto-base) - 56px - var(--botoes) - 28px - var(--bloco));
+  }
+  [data-foto="esquerda"] .foto {
+    --passa: min(63cqw, 100cqw - var(--margem) * 1.4 - var(--coluna) - 40px);
+    right: auto;
+    left: calc(var(--margem) * 0.4);
+  }
+  [data-foto="esquerda"] .texto {
+    left: auto;
+    right: var(--margem);
+    top: var(--desde);
+    bottom: auto;
+    width: var(--coluna);
+    height: var(--bloco);
+    align-content: end;
+  }
+  [data-foto="esquerda"] .acoes {
+    left: calc(100cqw - var(--margem) - var(--coluna));
+    top: calc(var(--desde) + var(--bloco) + 28px);
+    bottom: auto;
+  }
+}
+
+/* com os dois botões lado a lado, a coluna nunca é mais estreita que eles, e a imagem não passa por cima: isso só acontece com a letra do navegador aumentada */
+@media (min-width: 1241px) and (min-height: 561px) and (min-aspect-ratio: 5/4) {
+  [data-foto="esquerda"] {
+    --coluna: max(clamp(15.5em, 29cqw, 25em), 25.75rem);
+  }
+  [data-foto="direita"] .foto {
+    --passa: min(65cqw, 100cqw - var(--margem) * 1.4 - 25.4rem);
+  }
+  #lp-sneakers .foto {
+    --passa: min(67.5cqw, 100cqw - var(--margem) * 1.4 - 21.5rem);
+  }
+  #camarote .foto {
+    right: min(41cqw - var(--larg) / 2, 100cqw - var(--margem) - 22.5rem - var(--larg));
+  }
+}
+
+/* tela larga e baixa, como a do notebook comum: o aparelho cobre mais do nome; no AdotePet e no Ecoaai, desce também até o pé, entre os botões e o nome da próxima cena */
+@media (min-aspect-ratio: 19/10) and (min-height: 561px) {
+  .cena-projeto:not(#camarote) {
+    --cobre: 0.52;
+  }
+}
+@media (min-aspect-ratio: 19/10) and (min-width: 1340px) and (min-height: 561px) {
+  :is(#adotepet, #ecoaai) {
+    --cobre: 0.44;
+    --chao: 20px;
+  }
+  :is(#adotepet, #ecoaai) .foto {
+    /* sobra lugar para o que for mais largo à esquerda: os dois botões ou a frase */
+    --passa: calc(100cqw - 2 * var(--margem) - 7.6em - max(22.5em, min(27cqw, 25em) + 2em));
+    right: calc(var(--margem) + 7.6em);
+  }
+}
+
+/* sem a perna do "p", o nome Comparsa vira outro: na tela larga a janela acaba antes dele; na mais alta, ele pisa nela */
+@media (min-width: 560px) and (min-height: 561px) and (min-aspect-ratio: 5/4) {
+  #comparsa .foto {
+    --passa: 45.5cqw;
+  }
+  /* e a janela estreita desce da perna dele até o pé da tela, entre a outra e o texto */
+  #comparsa .pequena {
+    --perna: calc(var(--letra) * 3.229);
+    --de: calc(var(--topo) + var(--letra) * 0.94);
+    --larg: min((100 * var(--a) - var(--de) - 14px) * 0.497, 100cqw - 2 * var(--margem) - var(--perna) - var(--coluna) - 40px);
+    display: block;
+    position: absolute;
+    top: calc(var(--de) - var(--no));
+    left: calc(var(--margem) * 0.6 + var(--perna) - var(--larg) * 0.0435 - 2px);
+    width: clamp(0px, (var(--larg) - 110px) * 999, var(--larg)); /* menor que isso não se lê: some */
+  }
+}
+@media (min-width: 560px) and (min-height: 561px) and (min-aspect-ratio: 5/4) and (max-aspect-ratio: 8/5) {
+  #comparsa .foto {
+    --passa: min(60cqw, 100cqw - var(--margem) * 1.4 - var(--coluna) - 40px);
+    --cobre: 0.97;
+    --pousa: 0.97;
+  }
+  #comparsa .pequena {
+    display: none;
+  }
+}
+
+/* letra do navegador aumentada numa janela baixa: o nome cede altura para a frase caber embaixo dele */
+@media (min-width: 560px) and (min-height: 561px) and (max-height: 35em) and (min-aspect-ratio: 5/4) {
+  .cena-projeto {
+    --pisa: var(--rodape);
+    --letra: min((100cqw - 2 * var(--margem)) / var(--em-larga), (100 * var(--a) - var(--topo) - var(--pisa) - var(--botoes) - var(--bloco) - 36px) / 0.86);
+  }
+  [data-foto="esquerda"] {
+    --pisa: calc(var(--canto-base) + 56px);
+  }
+  #camarote {
+    --bloco: calc(var(--text-corpo) * 8.04 + var(--text-rotulo) * 1.4 + 10px);
+  }
+}
+
+/* ---------- Contato ---------- */
+.cena-contato {
+  --desde: calc(var(--topo) + 5 * var(--a));
+  --titulo: calc(var(--lema) * 1.88 + 5.6 * var(--a));
+}
+.cena-contato .lema {
+  position: absolute;
+  left: var(--margem);
+  top: var(--desde);
+}
+/* em pé ou baixa, o título fica numa linha só e o campo ganha a altura */
+@media (max-height: 700px), not all and (min-width: 560px) and (min-aspect-ratio: 5/4) {
+  .cena-contato {
+    --desde: calc(var(--topo) + 2 * var(--a));
+    --titulo: calc(var(--lema) * 1.06 + 22px);
+  }
+  .cena-contato .lema {
+    white-space: nowrap;
+  }
+  .cena-contato .lema span {
+    display: inline;
+  }
+}
+/* o campo cede altura quando a tela é baixa, para nunca subir no título */
+.conversa {
+  position: absolute;
+  left: var(--margem);
+  top: calc(var(--desde) + var(--titulo));
+  bottom: calc(var(--rodape) + var(--sobra));
+  width: max(45cqw, 480px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ficha {
+  flex: 1 1 calc(40 * var(--a)); /* o botão termina na mesma linha que o código do verso */
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+/* a mesma mensagem, do lado de quem programa. `--costura` é onde a borda das lâminas descansa, medida por `palco.ts` */
+.recado {
+  --de: max(71cqw, var(--costura, 0px));
+  --letras: 36; /* quantas tem a linha mais comprida: ela nunca quebra */
+  position: absolute;
+  left: var(--de);
+  right: var(--margem);
+  bottom: calc(var(--rodape) + var(--sobra));
+  font-family: inherit;
+  font-size: min(var(--text-rotulo), (100cqw - var(--margem) - var(--de)) / (var(--letras) * 0.6));
+  line-height: 1.62;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--apoio);
+}
+.recado b {
+  font-weight: inherit;
+  color: var(--tinta);
+}
+.recado > :last-child {
+  margin-left: 1ch;
+}
+.recado :is(.curto, .minimo) {
+  display: none;
+}
+.envio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+}
+.envio .botao-cheio {
+  flex: none;
+  min-width: 9.4em;
+}
+/* no lugar do endereço entra o que aconteceu com o envio */
+.situacao {
+  min-width: 0;
+  min-height: 44px;
+  display: grid;
+  align-content: center;
+  font-size: var(--text-rotulo);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.situacao .botao {
+  justify-content: start;
+  font-family: var(--font-verso);
+  color: var(--apoio);
+}
+
+/* ---------- Cabeçalho e índice ---------- */
+/* no palco, estas duas cores são as da lâmina que está embaixo de cada palavra; com o mouse em cima, elas trocam de lugar */
+.topo,
+.canto {
+  --tinta: var(--color-nanquim);
+  --fundo: var(--color-porcelana);
+}
+[data-boia] {
+  color: var(--tinta);
+  transition: color 0.2s linear;
+}
+/* com cores diferentes embaixo da mesma palavra, cada pedaço dela tem a cor que se lê ali */
+[data-faixas] {
+  background: var(--faixas);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration-color: var(--tinta);
+}
+[data-faixas]::after {
+  -webkit-text-fill-color: var(--fundo);
+}
+.topo {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  height: var(--topo);
+  padding: 0 var(--margem);
+  font-weight: 600;
+  pointer-events: none;
+}
+.topo a {
+  pointer-events: auto;
+}
+.marca,
+.fale {
+  position: relative;
+  padding: 14px 0 6px;
+  line-height: 1.2;
+}
+.marca {
+  justify-self: start;
+}
+.fale {
+  justify-self: end;
+}
+.indice {
+  display: flex;
+  gap: clamp(22px, 3cqw, 48px);
+  font-size: var(--text-rotulo);
+  line-height: 1.2;
+}
+.indice ul {
+  display: flex;
+  gap: clamp(12px, 1.5cqw, 24px);
+}
+.indice a {
+  position: relative;
+  display: block;
+  padding: 4px 0 8px;
+  font-weight: 560;
+}
+/* área de toque maior que a palavra */
+:is(.indice a, .marca, .fale)::after {
+  content: "";
+  position: absolute;
+  inset: -8px -6px;
+}
+.grupo-nome {
+  font-size: calc(var(--text-rotulo) * 0.94);
+  font-weight: 420;
+}
+.indice a:focus-visible {
+  outline-offset: 1px; /* mais que isso, o contorno cobre o nome do grupo */
+}
+/* na palavra, e não no link: sublinhado de fora não entra em inline-block */
+.topo .palavra {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.topo [aria-current] .palavra {
+  text-decoration-line: underline;
+}
+.canto {
+  position: absolute;
+  z-index: 3;
+  right: var(--margem);
+  bottom: calc(var(--canto-base) + var(--sobra));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 48px;
+  font-size: var(--text-botao);
+  font-weight: 600;
+}
+.topo > * {
+  z-index: 1;
+}
+[data-abre-indice] {
+  display: none;
+}
+
+/* ---------- Tela em pé: a letra estica para cima, a imagem passa da borda ---------- */
+@media not all and (min-width: 560px) and (min-aspect-ratio: 5/4) {
+  .nome,
+  .lema span {
+    margin-left: calc(var(--recuo-alta) * -1em);
+  }
+  .cena-projeto {
+    --letra: calc((100cqw - 2 * var(--margem)) / var(--em-alta));
+  }
+  .pagina {
+    --lema: min(20.5cqw, 10.1 * var(--a));
+    --topo: 68px;
+    --rodape: 26px;
+    --sobe: 34px;
+    --acoes: 52px;
+    --texto: 154px;
+  }
+  /* na letra estreita, o ajuste entre pares juntaria "fá" e "TV" numa peça só */
+  .nome,
+  .lema {
+    font-stretch: condensed;
+    font-weight: 680;
+    font-kerning: none;
+    letter-spacing: -0.02em;
+  }
+  .lema {
+    line-height: 0.92;
+  }
+  .frente > .capa-texto {
+    top: calc(var(--topo) + 1.5 * var(--a));
+    right: var(--margem);
+  }
+  .prancheta {
+    --base: 0.8;
+    --linha: 0.92;
+    --guia-um: 5.124;
+    --guia: 4.163;
+  }
+  .prancheta .so-larga {
+    display: none;
+  }
+  .prancheta .so-alta {
+    display: block;
+  }
+  .ux {
+    left: var(--margem);
+  }
+  .codigo {
+    --pe: calc(var(--rodape) + var(--sobra) + 56px + var(--lema) * 1.84);
+    --ate: 100%;
+  }
+  .foto {
+    --de: calc(var(--topo) + var(--letra) * var(--pousa, 0.68));
+    --larg: min(var(--passa, 138cqw), (100 * var(--a) - var(--de) - var(--texto) - var(--acoes) - var(--rodape) - 22px) * var(--prop));
+    top: calc(var(--de) - var(--alto) * var(--borda, 0.01));
+    right: auto;
+    left: max(2cqw, (100cqw - var(--larg)) / 2);
+  }
+  :is([data-forma="voz"], [data-forma="farol"]) .foto {
+    left: calc((100cqw - var(--larg)) / 2);
+  }
+  #comparsa .foto {
+    --passa: 100cqw;
+    --pousa: 0.97;
+  }
+  /* na meia tela do computador, onde a altura encolhe a janela, a estreita vem ao lado dela, até perto do texto */
+  @media (min-width: 560px) and (min-aspect-ratio: 4/5) {
+    #comparsa .foto {
+      --cabe: calc(100 * var(--a) - var(--de) - var(--text-corpo) * 4.02 - var(--text-rotulo) * 1.4 - var(--acoes) - var(--rodape) - 44px);
+      --fina: min(var(--cabe) * 0.9, 70cqw);
+      --janela: min(var(--cabe) * 1.18, 62cqw, var(--fina) * 1.5);
+      --larg: calc(var(--janela) * 1.104);
+      left: calc(50cqw - (var(--janela) + var(--fina) * 0.45) / 2 - var(--larg) * 0.0467);
+    }
+    #comparsa .pequena {
+      display: block;
+      position: absolute;
+      left: calc(var(--larg) * 0.0467 + var(--janela) - var(--fina) * 0.051);
+      top: calc(var(--alto) * var(--borda) + var(--cabe) - var(--fina));
+      width: calc(var(--fina) * 0.5136);
+    }
+  }
+  #camarote .foto {
+    --passa: 112cqw;
+    right: auto;
+  }
+  .cena-contato {
+    --lema: calc((100cqw - 2 * var(--margem)) / 5.24);
+  }
+  .conversa {
+    --linha: 46px;
+    right: var(--margem);
+    width: auto;
+    gap: 12px;
+  }
+  .ficha {
+    flex: none;
+    height: max(22 * var(--a), 186px);
+  }
+  .recado {
+    left: var(--margem);
+    font-size: min(0.8125rem, (100cqw - 2 * var(--margem)) / (var(--letras) * 0.6));
+  }
+  .texto {
+    bottom: calc(var(--rodape) + var(--sobra) + var(--acoes) + 20px);
+    width: auto;
+    right: calc(var(--margem) + 22cqw); /* a frase para antes do nome da próxima cena */
+    gap: 6px;
+  }
+  .cena-projeto .acoes {
+    right: calc(var(--margem) + 58px);
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+}
+/* ---------- Duas peças: celular e monitor em pé. A imagem se separa e enche a altura que sobra entre o nome e o texto ---------- */
+@media (max-width: 559px), (max-aspect-ratio: 5/8) {
+  .cena-projeto .lado {
+    display: flex;
+    flex-direction: column;
+    padding: var(--topo) var(--margem) calc(var(--rodape) + var(--sobra) + var(--acoes) + 20px);
+  }
+  .cena-projeto :is(.nome, .foto, .texto) {
+    position: relative;
+    inset: auto;
+    width: auto;
+  }
+  /* a peça grande desce até soltar do nome, com um respiro, e passa da borda; a pequena vai na frente dela até o texto */
+  .foto {
+    --peca: min(84cqw, 72cqh);
+    --fina: min(78cqh, 96cqw);
+    --desce: calc(var(--letra) * 0.145 + max(20px, 5cqw));
+    container-type: size;
+    flex: 1;
+    min-height: 0;
+    margin: calc(var(--letra) * -0.22) calc(var(--margem) * -1) 14px;
+    aspect-ratio: auto;
+  }
+  .foto img {
+    position: absolute;
+    width: auto;
+    max-width: none;
+  }
+  .foto picture img {
+    top: var(--desce);
+    left: 3cqw;
+    height: var(--peca);
+  }
+  .foto .pequena {
+    display: block;
+    bottom: 0;
+    left: 2cqw;
+    height: var(--fina);
+  }
+  [data-foto="esquerda"] picture img {
+    right: 3cqw;
+    left: auto;
+  }
+  [data-foto="esquerda"] .pequena {
+    right: 2cqw;
+    left: auto;
+  }
+  /* a televisão aparece quase inteira, e o que passa da borda é o fim das palavras, nunca o começo */
+  #sofaiptv .foto {
+    --peca: min(73cqw, 66cqh);
+    --desce: calc(var(--letra) * 0.02 + max(20px, 5cqw));
+    margin-top: calc(var(--letra) * -0.1);
+  }
+  #sofaiptv picture img {
+    right: auto;
+    left: 3cqw;
+  }
+  #na-meta picture img {
+    right: min(3cqw, 100cqw - var(--peca) * 1.191 - 10px);
+  }
+  /* cortada, a janela perderia o começo das frases; o respiro conta da perna do "p" e esconde o botão que a janela da frente cortaria ao meio */
+  #comparsa .foto {
+    --peca: min(75cqw, 72cqh);
+    --desce: calc(var(--letra) * 0.055 + max(26px, 6.6cqw));
+    margin-top: calc(var(--letra) * 0.065);
+  }
+  #comparsa picture img {
+    right: calc(50cqw - var(--peca) * 0.6456);
+  }
+  /* o cartão em cima e as barrinhas embaixo, sem se cobrir */
+  #camarote .foto {
+    --desce: calc(var(--letra) * 0.145 + max(12px, 3cqw));
+    --barrinhas: min(53cqw, 41cqh);
+    --peca: min(74cqw, (100cqh - var(--desce) - var(--barrinhas)) * 1.05);
+    inset: auto;
+  }
+  #camarote picture img {
+    left: calc(50cqw - var(--peca) * 0.7422);
+  }
+  #camarote .feixe {
+    left: calc(50cqw - var(--peca) * 3.358);
+    top: calc(var(--desce) - var(--peca) * 0.1378);
+    width: calc(var(--peca) * 7.3146);
+    height: calc(var(--peca) * 0.9182);
+  }
+  #camarote .pequena {
+    left: calc(50cqw - var(--barrinhas) * 0.8123);
+    height: var(--barrinhas);
+  }
+  /* o verso guarda a altura da frase da frente: as duas imagens ficam no mesmo lugar */
+  .guarda {
+    display: block;
+    visibility: hidden;
+    font-family: var(--font-frente);
+  }
+  .guarda,
+  .feito {
+    grid-area: 2 / 1;
+  }
+}
+
+/* ---------- Celular em pé ---------- */
+/* o aparelho da frente cobre todo o título que está no notebook: um pouco mais à direita, sobraria um pedaço de palavra ao lado dele */
+@media (max-width: 559px) {
+  #lp-sneakers picture img {
+    left: calc(2cqw + var(--fina) * 0.4875 - var(--peca) * 0.5986 - 2px);
+  }
+}
+/* no celular alto, a primeira linha dele aparece inteira em cima do aparelho */
+@media (max-width: 559px) and (min-height: 790px) and (max-aspect-ratio: 100/208) {
+  #lp-sneakers .foto {
+    --fina: min(78cqh, 96cqw, 100cqh - var(--desce) - var(--peca) * 0.365);
+  }
+  #lp-sneakers picture img {
+    left: 3cqw;
+  }
+}
+@media (max-width: 559px) {
+  /* a largura também manda na letra: quem usa letra grande no navegador não perde o botão para fora da tela */
+  .cena .acoes :is(.botao, .aviso) {
+    font-size: clamp(13px, 3.9cqw, 0.9375rem);
+    white-space: nowrap;
+  }
+  .cena .acoes .botao {
+    padding: 0 clamp(7px, 3.1cqw - 2px, 12px);
+  }
+  .cena .acoes .icone {
+    display: none;
+  }
+  .ficha .campo:has(textarea) {
+    --letra: clamp(16px, 5.2cqw, 1.25rem);
+  }
+  /* embaixo do botão, sempre à mesma distância dele: o aviso cresce para baixo */
+  .situacao {
+    flex-basis: 100%;
+    align-content: start;
+  }
+  .situacao p:has(> :first-child:not(:empty)) {
+    padding-top: 13px;
+  }
+  /* a seta fica na linha dos botões */
+  .pagina {
+    --canto-base: 28px;
+    --sobe: 52px;
+  }
+  .codigo {
+    --pe: calc(var(--rodape) + var(--sobra) + 74px + var(--lema) * 1.84);
+  }
+}
+/* na tela em pé e estreita, a prancheta fica só com as letras e as cores, à direita, onde a costura já subiu */
+@media (max-width: 559px), (max-width: 699px) and (max-aspect-ratio: 1/1) {
+  .prancheta {
+    --respiro: calc(1.2 * var(--a));
+    font-size: 12px;
+  }
+  .prancheta :is(.ux, .legenda, .tipo-usado, li span + span) {
+    display: none;
+  }
+  .ui ul {
+    grid-template-columns: repeat(4, 44px);
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .ui i {
+    height: clamp(16px, 3.6 * var(--a), 34px);
+  }
+}
+
+/* na tela bem mais alta que larga, as legendas cairiam em cima dos gestos */
+@media (max-aspect-ratio: 5/8) {
+  .prancheta .legenda {
+    display: none;
+  }
+}
+
+/* no celular, a próxima cena é só a seta, encostada na margem. Na capa ela diz para onde vai */
+@media (max-width: 559px), (min-aspect-ratio: 5/4) and (max-height: 560px) {
+  .dica {
+    right: calc(var(--margem) + 8.5rem);
+    font-size: 0.8125rem;
+  }
+  .canto {
+    outline-offset: 0; /* a 4px da borda, o contorno do foco sairia da tela */
+  }
+  .cena-projeto + .canto {
+    justify-content: center;
+    width: 48px;
+    right: calc(var(--margem) - 16px);
+  }
+  .cena-projeto + .canto [data-canto-nome] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 559px) {
+  .dica {
+    right: auto;
+    left: var(--margem);
+    padding-left: 0;
+  }
+}
+@media (max-width: 319px) {
+  .dica {
+    display: none;
+  }
+}
+
+/* celular baixo, meia tela, deitado ou janela estreita: do código do contato fica só a chamada, longe da costura */
+@media (max-width: 559px) and (max-height: 819px), (min-width: 560px) and (max-height: 1019px) and (max-aspect-ratio: 1249/1000), (min-aspect-ratio: 5/4) and (max-height: 560px), (max-width: 1279px) and (min-aspect-ratio: 5/4) {
+  .recado {
+    --letras: 38; /* a chamada e, ao lado dela, o que aconteceu com o envio: numa segunda linha, encostaria na costura */
+  }
+  .recado .curto {
+    display: inline;
+  }
+  .recado .inteiro {
+    display: none;
+  }
+}
+/* deitada, a coluna do código é estreita, e o que aconteceu vai para a linha de baixo */
+@media (min-aspect-ratio: 5/4) and (max-height: 560px), (max-width: 1279px) and (min-aspect-ratio: 5/4) {
+  .recado {
+    --letras: 25;
+  }
+  .recado > :last-child {
+    display: block;
+    margin-left: 0;
+  }
+}
+/* e com a barra do navegador aberta, a ficha aperta sem perder a terceira linha */
+@media (max-width: 559px) and (max-height: 739px) {
+  .ficha {
+    height: 180px;
+  }
+  .ficha .campo:has(textarea) {
+    --letra: clamp(16px, 5cqw, 1.125rem);
+  }
+}
+/* onde não sobra lugar depois da costura, o código sai */
+@media (max-width: 559px) and (max-height: 599px), (min-width: 560px) and (max-height: 899px) and (max-aspect-ratio: 1249/1000), (max-width: 799px) and (max-height: 560px) {
+  .recado {
+    display: none;
+  }
+}
+/* quando o envio falha, o aviso ganha uma linha e empurra a costura para baixo */
+@media (max-width: 559px) and (max-height: 659px), (max-width: 559px) and (max-height: 739px) and (min-aspect-ratio: 3/5) {
+  .cena-contato:has([data-situacao="falhou"]) .recado {
+    display: none;
+  }
+}
+
+/* em tela muito baixa a costura desce até a linha do título das cores */
+@media (max-width: 559px) and (max-height: 599px) {
+  .ui p {
+    display: none;
+  }
+}
+/* celular pequeno: os botões cabem numa linha só */
+@media (max-width: 349px) {
+  .conversa {
+    --rotulo: 7em;
+  }
+  .cena .acoes {
+    gap: 6px;
+  }
+  .cena .situacao {
+    font-size: 0.8125rem;
+  }
+}
+/* na tela de fora de um celular dobrável, os botões ficam um em cima do outro */
+@media (max-width: 319px) {
+  .pagina {
+    --acoes: 110px;
+  }
+  .cena-projeto .acoes {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+
+/* ---------- Índice que abre por cima da página. Em `em` conta a letra do navegador, e é a mesma medida de `Indice.tsx` ---------- */
+@media (max-width: 1099px), (max-width: 56em), not all and (min-aspect-ratio: 5/4) {
+  .topo {
+    grid-template-columns: 1fr auto auto;
+    column-gap: min(22px, 4cqw);
+    align-items: center;
+    padding-bottom: 0;
+    font-size: min(1rem, 4.7cqw);
+  }
+  .marca,
+  .fale {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    white-space: nowrap;
+  }
+  [data-abre-indice] {
+    display: inline-flex;
+    pointer-events: auto;
+  }
+  [data-modo] .indice {
+    --fecha: 0;
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    height: 100lvh;
+    flex-direction: column;
+    justify-content: start;
+    gap: 26px;
+    padding: calc(var(--topo) + 4 * var(--a)) var(--margem) 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--color-breu);
+    visibility: hidden;
+    pointer-events: none;
+    mask-image: repeating-linear-gradient(90deg, #000 0 calc(var(--lamina, 20px) * var(--fecha)), transparent 0 var(--lamina, 20px));
+    transition: --fecha 0.45s var(--ease-lamina), visibility 0s 0.45s;
+  }
+  [data-modo] .indice[data-aberto] {
+    --fecha: 1.02;
+    visibility: visible;
+    pointer-events: auto;
+    transition: --fecha 0.45s var(--ease-lamina), visibility 0s;
+  }
+  [data-modo] .indice ul {
+    display: grid;
+    gap: 0;
+    margin-top: 4px;
+  }
+  [data-modo] .indice a {
+    padding: 5px 0;
+    font-size: clamp(1.75rem, 8.4cqw, 4.25rem);
+    font-weight: 640;
+    font-stretch: condensed;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+  .grupo-nome {
+    font-size: var(--text-rotulo);
+  }
+  /* no palco, quem cobre a cena são as lâminas; os nomes esperam elas passarem */
+  [data-modo="palco"] .indice {
+    background: none;
+  }
+  [data-modo="palco"] .indice[data-aberto] {
+    transition-delay: 0.18s, 0s;
+  }
+  [data-modo="lista"] .topo:has([data-aberto]) :is(.marca, .fale, .botao),
+  .indice[data-aberto] :is(a, p) {
+    --tinta: var(--color-porcelana) !important;
+    --fundo: var(--color-breu) !important;
+  }
+  .topo .indice[data-aberto] a {
+    --tinta: var(--cor) !important;
+  }
+  .palco[data-menu] .canto {
+    visibility: hidden;
+  }
+  html:has(.indice[data-aberto]) {
+    overflow: hidden;
+  }
+}
+@media (min-width: 560px) and ((max-width: 1099px) or (max-width: 56em)) and (min-aspect-ratio: 5/4) {
+  [data-modo] .indice {
+    flex-direction: row;
+    gap: 6cqw;
+  }
+  [data-modo] .indice a {
+    font-size: clamp(1.5rem, 9.4 * var(--a), 2.75rem);
+  }
+}
+/* deitada e baixa: celular na horizontal */
+@media (min-width: 560px) and (max-height: 560px) and (min-aspect-ratio: 5/4) {
+  .pagina {
+    --lema: min(6.4cqw, 13 * var(--a));
+    --topo: 52px;
+    --rodape: max(18px, env(safe-area-inset-bottom));
+  }
+  body {
+    font-size: 0.9375rem;
+  }
+  /* o texto e os dois botões na mesma coluna; o nome cede altura para eles, e o aparelho, largura */
+  .cena-projeto {
+    --coluna: max(36cqw, 23.9em);
+    --bloco: 5.9em;
+    --letra: min((100cqw - 2 * var(--margem)) / var(--em-larga), (100 * var(--a) - var(--topo) - var(--rodape) - var(--bloco) - 66px) / 0.815);
+  }
+  .cena-projeto .texto {
+    width: var(--coluna);
+    bottom: calc(var(--rodape) + var(--sobra) + 44px + 14px);
+    gap: 4px;
+  }
+  .acoes :is(.botao, .aviso) {
+    min-height: 44px;
+  }
+  .acoes .botao {
+    padding: 0 14px;
+    font-size: 0.9375rem;
+  }
+  .foto {
+    --chao: 12px;
+    --cobre: 0.64;
+    --passa: min(50cqw, 100cqw - 2 * var(--margem) - var(--coluna) - 48px);
+    right: calc(var(--margem) + 34px); /* ao lado dele fica a seta da próxima cena */
+  }
+  /* aqui a janela começa depois da perna do "p" */
+  #comparsa .foto {
+    --passa: min((100cqw - 2 * var(--margem) - var(--letra) * 3.365 - 38px) * 1.055, 100cqw - 2 * var(--margem) - var(--coluna) - 48px);
+  }
+  .frente > .capa-texto {
+    top: calc(var(--topo) + 1 * var(--a));
+    gap: 8px;
+  }
+  /* só as letras e, no lugar da dica, as cores */
+  .prancheta {
+    font-size: 12px;
+  }
+  .prancheta :is(.ux, .legenda, .tipo-usado, .ui > p, li span + span) {
+    display: none;
+  }
+  .ui {
+    right: calc(var(--margem) + 9rem);
+    bottom: calc(var(--canto-base) + var(--sobra) + 4px);
+  }
+  .ui ul {
+    grid-template-columns: repeat(4, 58px);
+    gap: 8px;
+    margin: 0;
+  }
+  .ui i {
+    height: 14px;
+    margin-bottom: 2px;
+  }
+  .cena-contato {
+    --desde: calc(var(--topo) + 1 * var(--a));
+    --titulo: calc(var(--lema) * 1.06 + 6px);
+  }
+  .conversa {
+    --linha: 46px; /* 44 de toque em cada campo, fora a borda que eles dividem */
+    width: 57cqw;
+    gap: 6px;
+  }
+  .ficha .campo:has(textarea) {
+    --letra: 1.0625rem; /* duas linhas inteiras num celular com a barra do navegador aberta */
+  }
+  .envio {
+    flex-wrap: nowrap;
+    column-gap: 16px;
+  }
+  .envio .botao-cheio {
+    min-width: 8.2em;
+  }
+  .ficha {
+    flex-basis: 100%;
+  }
+  .situacao {
+    font-size: 0.8125rem;
+  }
+  /* sobram umas quinze letras depois da costura */
+  .recado {
+    font-size: 0.75rem;
+  }
+  .recado .minimo {
+    display: inline;
+  }
+  .recado .curto {
+    display: none;
+  }
+}
+@media (min-width: 560px) and (max-width: 799px) and (max-height: 560px) and (min-aspect-ratio: 5/4) {
+  .cena-projeto {
+    --coluna: 18.4em;
+    --bloco: 7.2em;
+  }
+  .cena-projeto .acoes {
+    gap: 8px;
+  }
+  .acoes .botao {
+    padding: 0 10px;
+  }
+  #camarote .foto {
+    right: calc(33cqw - var(--larg) / 2);
+  }
+  :is(.acoes, .envio .botao-cheio) .icone {
+    display: none;
+  }
+  .envio .botao-cheio {
+    min-width: 7em;
+  }
+  .conversa {
+    width: 60cqw;
+  }
+  .situacao {
+    font-size: 0.75rem;
+  }
+}
+/* muito baixa, ou com o teclado aberto num navegador que encolhe a página: a ficha toma o lugar do título */
+@media (max-width: 559px) and (max-height: 439px), (min-aspect-ratio: 5/4) and (max-height: 329px) {
+  [data-modo="palco"] .cena-contato {
+    --titulo: 0px;
+  }
+  [data-modo="palco"] :is(.cena-contato .lema, .tipo) {
+    display: none;
+  }
+  [data-modo="palco"] .cena-projeto {
+    --bloco: 5.6em;
+  }
+}
+/* celular deitado com o teclado aberto: só a ficha, com os dois campos curtos lado a lado */
+@media (min-width: 560px) and (max-height: 259px) {
+  [data-modo="palco"] {
+    & :is(.topo, .envio, .recado) {
+      display: none;
+    }
+    & .conversa {
+      inset: 4px var(--margem);
+      width: auto;
+    }
+    & .ficha {
+      grid-template: auto minmax(0, 1fr) / 1fr 1fr;
+    }
+    & .ficha .campo:nth-child(2) {
+      border-width: 1.5px 1.5px 1.5px 0;
+    }
+    & .ficha .campo:has(textarea) {
+      grid-column: 1 / -1;
+    }
+  }
+}
+/* deitada e estreita: os dois botões não cabem lado a lado */
+@media (min-width: 560px) and (max-width: 1240px) and (min-height: 561px) and (min-aspect-ratio: 5/4) {
+  .cena-projeto {
+    --botoes: 116px;
+  }
+  /* na coluna estreita a frase chega a cinco linhas */
+  [data-foto="esquerda"] {
+    --bloco: calc(var(--text-corpo) * 6.7 + var(--text-rotulo) * 1.4 + 10px);
+  }
+  .cena-projeto .acoes {
+    flex-direction: column;
+    align-items: start;
+  }
+  .texto {
+    bottom: calc(var(--rodape) + var(--sobra) + 52px * 2 + 12px + 24px);
+  }
+}
+
+/* ---------- Lista: sem lâminas, a capa mostra os dois lados cortados na diagonal ---------- */
+/* o cabeçalho acompanha a rolagem, na cor da cena que está embaixo dele */
+@media (min-height: 401px) {
+  [data-modo="lista"] .topo {
+    position: fixed;
+    background: var(--fundo);
+  }
+}
+html:not([data-modo="palco"]) #inicio + .canto {
+  --tinta: var(--color-porcelana) !important;
+  --fundo: var(--color-breu) !important;
+  display: inline-flex;
+  bottom: auto;
+  margin-top: calc(-48px - var(--canto-base));
+}
+html:not([data-modo="palco"]) .cena-capa > .verso {
+  opacity: 1;
+  background: var(--v-fundo);
+  clip-path: polygon(0 97%, 100% 20%, 100% 100%, 0 100%);
+}
+html:not([data-modo="palco"]) .cena-contato > .verso {
+  opacity: 1;
+  background: var(--v-fundo);
+  clip-path: polygon(82% 0, 100% 0, 100% 100%, 52% 100%);
+}
+html:not([data-modo="palco"]) .cena-contato .nome-verso {
+  visibility: hidden;
+}
+html:not([data-modo="palco"]) .recado {
+  --costura: 0px !important;
+}
+html:not([data-modo="palco"]) .dica {
+  display: none;
+}
+/* sem JavaScript, sai o que depende dele, e os nomes dos projetos ficam à vista */
+html:not([data-modo]) :is([data-virar], [data-abre-indice], .situacao) {
+  display: none;
+}
+@media (max-width: 1099px), (max-width: 56em), not all and (min-aspect-ratio: 5/4) {
+  html:not([data-modo]) .topo {
+    position: relative;
+    grid-template-columns: 1fr auto;
+    height: auto;
+    padding-block: 8px 16px;
+  }
+  html:not([data-modo]) .indice {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+  }
+}
+@media not all and (min-width: 560px) and (min-aspect-ratio: 5/4) {
+  html:not([data-modo="palco"]) .cena-capa > .verso {
+    clip-path: polygon(0 64%, 100% 48%, 100% 100%, 0 100%);
+  }
+  html:not([data-modo="palco"]) .cena-contato > .verso {
+    clip-path: polygon(0 78%, 100% 68%, 100% 100%, 0 100%);
+  }
+}
+
+/* ---------- Palco ---------- */
+.cena:focus {
+  outline: none;
+}
+.laminas,
+.canto,
+.marcos {
+  display: none;
+}
+/* a rolagem só escolhe a cena: a barra ao lado mostraria uma página comprida que não existe */
+[data-modo="palco"] {
+  scrollbar-width: none;
+}
+[data-modo="palco"]::-webkit-scrollbar {
+  display: none;
+}
+[data-modo="palco"] .pagina {
+  --a: 1svh;
+  --sobra: calc(100lvh - 100svh);
+  height: calc(var(--cenas) * 100lvh);
+}
+[data-modo="palco"] .palco {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 100lvh;
+  overflow: hidden;
+  overflow: clip; /* com `hidden`, o Tab num link da cena vizinha rolaria o palco até ela */
+  contain: strict;
+  will-change: transform;
+}
+[data-modo="palco"] .cena {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  min-height: 0;
+}
+[data-modo="palco"] .cena:not([data-ativa]) {
+  opacity: 0;
+  pointer-events: none;
+}
+/*
+ * A cena de cima e a de baixo já esperam pintadas, ao lado da tela: abrir a imagem só na troca prende o quadro por até
+ * 0,1 s. Atrás da cena que se vê, elas prenderiam o quadro do mesmo jeito ao se pintar, e o Google contaria a imagem
+ * escondida como a maior pintura da página (LCP).
+ */
+[data-modo="palco"] .cena:is([data-ativa], [data-vizinha]) {
+  opacity: 1;
+  will-change: transform;
+}
+[data-modo="palco"] .cena[data-vizinha] {
+  transform: translateX(100%);
+}
+[data-modo="palco"] .cena[data-ativa] {
+  z-index: 1;
+}
+/* enquanto o código não liga, a capa (ou a cena do endereço) já está na tela */
+[data-modo="palco"] .palco:not([data-pronto]) :is(#inicio, .cena:target) {
+  opacity: 1;
+}
+[data-modo="palco"] :is(.cena:not([data-perto], :target) .frente, .cena:not([data-perto=""]) .verso) .foto img {
+  display: none;
+}
+/* com a internet lenta, a imagem entraria em fatias */
+[data-modo="palco"] .foto img:not([data-veio]) {
+  visibility: hidden;
+}
+[data-modo="palco"] :is(.cena[data-ativa], .palco:not([data-pronto]) .cena:target) + .canto,
+[data-modo="palco"] .palco:not([data-pronto], :has(.cena:target)) #inicio + .canto {
+  display: inline-flex;
+}
+[data-modo="palco"] .prancheta {
+  display: block;
+}
+/* clicar na imagem também vira a cena */
+[data-modo] .cena-projeto .foto {
+  cursor: pointer;
+}
+/* clicar e arrastar dobra as lâminas, em vez de selecionar o texto */
+[data-modo="palco"] .palco {
+  user-select: none;
+  -webkit-user-select: none;
+}
+[data-modo="palco"] :is(input, textarea) {
+  user-select: text;
+  -webkit-user-select: text;
+}
+[data-dobra] * {
+  cursor: grabbing !important;
+}
+/* o dedo que vira lâminas de lado não volta a página do navegador */
+[data-modo="palco"] {
+  overscroll-behavior-x: none;
+}
+[data-modo="palco"] .palco:not([data-ampliada]) {
+  touch-action: pan-y pinch-zoom;
+}
+[data-modo="palco"] .laminas {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+[data-modo="palco"] .marcos {
+  display: block;
+}
+[data-modo="palco"] .marcos i {
+  display: block;
+  height: 100lvh;
+}
+/* o fio quase invisível entre uma lâmina e outra; as telas brancas o mostram mais */
+[data-modo="palco"] .palco:has(:is(#adotepet, #ecoaai)[data-ativa][data-lado="frente"])::after {
+  --fio: 0.06;
+}
+[data-modo="palco"] .palco::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(90deg, rgb(127 127 140 / var(--fio, 0.13)) 0 1px, transparent 1px var(--lamina, 26px));
+}
+@media (hover: none) and (pointer: coarse) {
+  [data-modo="palco"] {
+    scroll-snap-type: y mandatory;
+  }
+  [data-modo="palco"] .marcos i {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+/* ---------- Papel: uma cena por folha. `Palco.tsx` põe a página em lista antes de imprimir ---------- */
+@media print {
+  .pagina {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .cena:not(#contato) {
+    break-after: page;
+  }
+  [data-modo] .topo {
+    position: absolute;
+    background: none;
+  }
+  .topo [data-boia] {
+    --tinta: var(--color-nanquim) !important;
+  }
+  .topo .palavra {
+    text-decoration-line: none !important;
+  }
+  .pagina :is(.canto, [data-virar], [data-abre-indice], .so-leitor),
+  .palavra::after {
+    display: none !important;
+  }
+}

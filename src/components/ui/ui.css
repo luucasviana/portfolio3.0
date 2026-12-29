@@ -1,0 +1,202 @@
+/* Aparência dos componentes base. As cores vêm da cena em que eles estão. */
+
+@property --fecha {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.icone {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+}
+
+/* ---------- Botao ---------- */
+.botao {
+  --lamina: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 52px;
+  padding: 0 22px;
+  border: 1.5px solid var(--acento);
+  border-radius: 2px;
+  font-size: var(--text-botao);
+  font-weight: 560;
+  line-height: 1.1;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  /* as tiras crescem até fechar a cor toda */
+  background-image: repeating-linear-gradient(90deg, var(--tira) 0 calc(var(--lamina) * var(--fecha)), transparent 0 var(--lamina));
+  transition: --fecha 0.42s var(--ease-lamina), color 0.18s 0.08s linear;
+}
+.botao-cheio {
+  --tira: var(--fundo);
+  background-color: var(--acento);
+  color: var(--fundo);
+}
+.botao-contorno {
+  --tira: var(--acento);
+  background-color: transparent;
+  color: var(--tinta);
+}
+.botao-texto {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  line-height: 1.2;
+}
+.botao:active {
+  transform: translateY(1px);
+}
+/* enquanto espera, o ícone vira como uma lâmina */
+.botao[aria-busy="true"] .icone {
+  animation: vira 0.5s infinite alternate ease-in-out;
+}
+@keyframes vira {
+  to {
+    transform: scaleX(-1);
+  }
+}
+/* o contorno do foco usa a cor do texto da cena: a do botão cheio é a do fundo dela */
+.botao:focus-visible {
+  outline-color: var(--tinta);
+}
+@media (hover: hover) {
+  .botao:hover {
+    --fecha: 1.02;
+  }
+  .botao-cheio:hover {
+    color: var(--acento);
+  }
+  .botao-contorno:hover {
+    color: var(--fundo);
+  }
+}
+/* `data-solto`: uma onda está passando por cima, e o botão espera em repouso. Com `:not([data-solto] *)` nas regras de cima, o navegador reveria a página inteira a cada onda */
+[data-solto] .botao {
+  --fecha: 0;
+  transition-duration: 0.12s;
+  transition-delay: 0s;
+}
+[data-solto] .botao-cheio {
+  color: var(--fundo);
+}
+[data-solto] .botao-contorno {
+  color: var(--tinta);
+}
+
+/* o que se copia também se seleciona à mão */
+.copiavel {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* ---------- Palavra ---------- */
+.palavra {
+  position: relative;
+  display: inline-block;
+}
+.palavra::after {
+  content: attr(data-texto) / "";
+  position: absolute;
+  inset: -0.2em -0.4em;
+  padding: 0.2em 0.4em;
+  background: var(--tinta);
+  color: var(--fundo);
+  white-space: nowrap;
+  pointer-events: none;
+  mask-image: repeating-linear-gradient(90deg, #000 0 calc(9px * var(--fecha)), transparent 0 9px);
+  transition: --fecha 0.36s var(--ease-lamina);
+}
+@media (hover: hover) {
+  :is(a, button):hover > .palavra::after,
+  button:hover > span > .palavra::after {
+    --fecha: 1.02;
+  }
+}
+
+/* ---------- Campo ---------- */
+/* encostados, os campos dividem a borda, como as linhas de uma carta */
+.campo {
+  --alto: calc(var(--linha, 56px) - 6px);
+  --letra: clamp(1.0625rem, 0.95rem + 0.35vw, 1.375rem);
+  --respiro: calc((var(--alto) - var(--letra) * 1.25) / 2);
+  display: grid;
+  grid-template: minmax(0, 1fr) / var(--rotulo, 7.4em) minmax(0, 1fr);
+  padding: 1.5px;
+  border: 1.5px solid var(--tinta);
+  font-size: var(--text-rotulo);
+  cursor: text;
+}
+.campo + .campo {
+  border-top-width: 0;
+}
+.campo:has(textarea) {
+  --letra: clamp(1.25rem, 0.9rem + 1vw, 1.875rem);
+}
+/* o último termo leva o rótulo, de letra menor, à mesma linha de base do texto: 0,34 é da fonte */
+.campo > span {
+  padding: calc((var(--alto) - 1.25em) / 2 + (var(--letra) - 1em) * 0.34) 0 0 18px;
+  line-height: 1.25;
+  color: var(--apoio);
+}
+.campo :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--respiro) 18px var(--respiro) 0;
+  resize: none;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: var(--tinta);
+  font-size: var(--letra);
+  line-height: 1.25;
+  font-weight: 480;
+  letter-spacing: -0.012em;
+  caret-color: var(--acento);
+}
+/* a mensagem mostra só linhas inteiras: nenhuma aparece cortada em cima ou embaixo */
+.campo textarea {
+  height: calc(100% - 2 * var(--respiro));
+  margin-top: var(--respiro);
+  padding-block: 0;
+}
+@supports (height: round(down, 1px, 1px)) {
+  .campo textarea {
+    height: round(down, 100% - 2 * var(--respiro), 1lh);
+  }
+}
+.campo ::placeholder {
+  color: var(--apoio);
+  opacity: 1;
+}
+/* o navegador pinta de azul o que ele preenche sozinho */
+.campo input:autofill {
+  background-clip: text;
+  -webkit-text-fill-color: var(--tinta);
+}
+/* o foco engrossa a borda, que as lâminas também sabem desenhar */
+.campo:focus-within {
+  padding: 0;
+  border-width: 3px;
+}
+.campo + .campo:focus-within {
+  margin-top: -1.5px;
+}

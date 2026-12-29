@@ -1,5 +1,7 @@
-/** Public site identity, shared by the root layout and the home page metadata. */
+/** Identidade pública do site, usada no layout, na página e na imagem de compartilhamento. */
 export const SITE_URL = "https://luucasviana.com.br";
-export const SITE_TITLE = "Lucas Viana | Software, IA e design de UI";
+export const SITE_TITLE = "Lucas Viana | Desenho a frente, programo o verso";
+/** Título da página inicial no Google e na aba do navegador. O lema fica na imagem e no texto de compartilhamento. */
+export const TITULO_BUSCA = "Lucas Viana | Desenvolvedor, UI, UX e IA";
 export const SITE_DESCRIPTION =
-  "Para donos de negócio e startups: desenho e construo SaaS, painéis e produtos com IA, da regra de negócio à interface, do Figma ao código em produção.";
+  "Desenvolvedor com especialidade em UI, UX e inteligência artificial. Veja sete projetos por dentro e por fora: produtos web, widget e programa de jogo.";
