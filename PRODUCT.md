@@ -8,57 +8,57 @@ web
 
 ## Users
 
-Donos de negócio e startups que querem contratar um projeto (freelance ou PJ). Eles chegam pelo link do portfólio (LinkedIn, Instagram, WhatsApp) e precisam decidir, em pouco tempo, se o Lucas consegue desenhar e construir o produto deles. Recrutadores não são o público prioritário.
+Pessoas que recebem o link do portfólio (LinkedIn, Instagram, WhatsApp) e querem ver, em pouco tempo, o que o Lucas constrói: quem quer contratar um projeto, quem avalia o trabalho dele e quem quer usar um dos produtos.
 
 ## Product Purpose
 
-Portfólio pessoal de Lucas Viana em luucasviana.com.br: mostrar quem ele é, o que já construiu e levar o cliente a entrar em contato. Sucesso é um contato qualificado por e-mail.
-
-O que ele vende é um serviço de excelência em desenvolvimento de software, em IA e em design de UI (pedido do Lucas em 2026-12-02). O site inteiro precisa provar isso: quem chega deve sair pensando "ele é muito bom no que faz, e aqui está a prova".
+Portfólio pessoal de Lucas Viana em luucasviana.com.br. Existe para apresentar os projetos dele, com a melhor imagem de cada um e o link para acessar. Sucesso é a pessoa abrir um projeto ou mandar uma mensagem.
 
 ## Positioning
 
-Perfil híbrido: desenvolvedor e designer UI na mesma pessoa. Começou com Bubble (no-code) e hoje constrói SaaS, dashboards e aplicativos com React, Next.js, TypeScript, Supabase e IA, cuidando da regra de negócio, da experiência e do código.
+Desenvolvedor com especialidade em UI, UX e inteligência artificial. A mesma pessoa desenha a interface e escreve o que fica por trás dela. O site prova isso mostrando os dois lados de cada produto.
 
 ## Operating Context
 
-- O site público (`/`) é uma página única, nesta ordem: capa, projetos, o que eu faço, como eu trabalho, depoimentos (só quando houver) e contato. Cada projeto ganha uma página de estudo de caso.
-- Não há mais painel `/admin` nem banco de dados (removidos por decisão do Lucas em 2026-12-02). Todo o texto fica em `src/app/_portfolio/content.ts`, e as telas dos projetos ficam em `public/projetos`.
-- O link é muito compartilhado em redes e apps de mensagem, então a prévia de compartilhamento importa.
-- Visitas chegam por desktop e por celular.
+- Página única, uma tela por cena, nesta ordem: capa, sete projetos e contato.
+- Os projetos são separados por tipo: cinco produtos web, um widget (Camarote) e um programa de jogo (Comparsa).
+- O texto, o link e as cores de cada projeto ficam em `src/portfolio/conteudo.ts`, e as imagens em `public/projetos`. Os textos de botão, do contato e das páginas de erro ficam no componente de cada um.
+- O link é muito compartilhado em redes e aplicativos de mensagem, então a prévia de compartilhamento importa.
+- Visitas chegam por computador, tablet e celular.
 
 ## Capabilities and Constraints
 
-- Página estática: o conteúdo saiu do banco (Neon) em 2026-12-02 e foi reaproveitado em `content.ts`.
-- Next.js 16 e React 19. O site usa CSS próprio em `src/app/_portfolio/terminal.css`.
-- Ação principal: contato por e-mail.
-- O site não mostra disponibilidade para projetos.
-- Não há download de currículo nem de certificado (removidos por decisão do Lucas em 2026-11-05).
+- Página estática em Next.js 16 e React 19, publicada na Vercel. Sem banco e sem painel. A única parte que roda no servidor é o envio do contato.
+- O contato é só por e-mail. O formulário pede e-mail, assunto e mensagem e envia do próprio site; se o envio falhar, o texto fica na tela e um link abre o programa de e-mail com tudo preenchido. O WhatsApp saiu a pedido do Lucas (28/12/2026).
+- Repositório privado não ganha link: quem visita veria uma página de erro. Hoje só Camarote e Comparsa apontam para o GitHub.
+- O Ecoaai ainda não está no ar e aparece como "Em desenvolvimento". O domínio ecoaai.com.br pertence a outra pessoa: não usar.
+- O mockup de notebook e celular veio de um arquivo comprado. Só as imagens montadas entram no repositório, nunca o arquivo original.
 
 ## Brand Commitments
 
-- Nome Lucas Viana, usuário @luucasviana, marca "LV_".
-- Conceito de terminal: o site é uma sessão de terminal, com comandos como `ls projetos/` e `cat servicos.md`.
-- As gatas Mia (frajola) e Callie (branca rajada) fazem parte da identidade.
-- Capa (decisão do Lucas em 2026-11-05): o quarto dele em pixel art, com setup escuro; ele de costas na mesa com dois monitores, a Mia no chão caçando um bug e a Callie dormindo na mesa. A cena fica fixa no fundo enquanto a página rola; o monitor da esquerda espelha um mini-site simulado que rola junto com a página, e o da direita mostra código.
-
-- Estrutura do conteúdo (decisão do Lucas em 2026-12-02): sem seção de habilidades e sem seção "Sobre" (ele a removeu ao validar o site); a stack aparece dentro de cada projeto e numa linha de ferramentas. Projetos em formato de estudo de caso, com tela real, papel, stack e estado. Serviços e processo falam a língua do cliente. O contato gira em torno do e-mail; WhatsApp e LinkedIn são links secundários.
+- Nome: Lucas Viana.
+- Conceito (dezembro de 2026): "Desenho a frente. Programo o verso." A página é feita de lâminas que torcem como fita. De frente, a interface pronta; no verso, a estrutura dela e as tecnologias.
+- O texto sobre o Lucas é uma frase só. O espaço é dos projetos.
+- Cada projeto usa a cor que já é dele. O LP Sneakers é a exceção: fica em vermelho para não repetir o amarelo do SofáIPTV.
 
 ## Evidence on Hand
 
-- Projetos cadastrados: Ecoaai (SaaS B2B com IA; link público em breve), AdotePet (plataforma de adoção; arquivo no Figma), Controle Financeiro (app e código no GitHub) e Franca Sneakers (landing page).
-- Empresas por onde passou (só os nomes): YOWPI, Ecoaai, AdotePet, InfoEduc e freelance.
-- As telas atuais dos projetos são capturas provisórias; o Lucas vai mandar os prints definitivos. Ainda não há depoimentos nem números de resultado. Não inventar nenhum deles.
+- Sete projetos com telas reais, capturadas deles rodando: AdotePet, SofáIPTV, Ecoaai, Na Meta, LP Sneakers (Franca Sneakers), Camarote e Comparsa.
+- No Ecoaai e no Na Meta, os nomes, os posts e os valores que aparecem nas telas são dados de exemplo.
+- No SofáIPTV, as capas de "Continuar assistindo" são ilustrações feitas para o portfólio. O site de demonstração usa pôsteres de verdade, que não podem ser republicados aqui.
+- Não há depoimentos nem números de resultado. Não inventar nenhum deles.
 
 ## Product Principles
 
-1. Mostrar o trabalho em vez de só descrevê-lo: interfaces reais dos projetos valem mais que parágrafos.
-2. Uma ação principal clara: o e-mail.
-3. Personalidade a serviço da clareza: o mundo do terminal e da cena nunca esconde o conteúdo nem a ação.
-4. O conteúdo vive num único arquivo (`content.ts`), fácil de editar sem tocar no layout.
+1. O projeto aparece antes da explicação: imagem grande, uma frase e o link.
+2. O efeito serve ao conceito. A lâmina vira para mostrar o outro lado, não para enfeitar.
+3. O texto continua legível e o botão continua clicável em qualquer momento da animação.
+4. O conteúdo dos projetos vive num único arquivo, fácil de editar sem tocar no layout.
 
 ## Accessibility & Inclusion
 
 - Contraste WCAG AA no texto.
-- Respeitar `prefers-reduced-motion` e o botão de reduzir animações do dock.
-- Responsivo em desktop, tablet e celular, sem rolagem horizontal.
+- Com movimento reduzido, sem WebGL, sem JavaScript ou com zoom de 400%, a página vira uma lista comum com o mesmo conteúdo.
+- Leitor de tela ouve o nome da cena e do lado que apareceram, e só o lado que está à vista.
+- Navegação completa por teclado, com foco visível.
+- Responsivo em computador, tablet e celular, sem rolagem horizontal e com alvos de toque de pelo menos 44 px.

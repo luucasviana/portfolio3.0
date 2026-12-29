@@ -1,0 +1,6 @@
+{
+  "srcDir": "src",
+  "uiDir": "src/components/ui",
+  "baseline": "ds-baseline.json",
+  "minRepeat": 2
+}
